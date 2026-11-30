@@ -25,13 +25,61 @@
  */
 
 /**********************************************/
+/* Libadwaita semantic color mappings */
+/**********************************************/
+
+@define-color accent_bg_color @theme_selected_bg_color;
+@define-color accent_fg_color @theme_selected_fg_color;
+@define-color accent_color @theme_selected_bg_color;
+@define-color destructive_bg_color @error_color;
+@define-color destructive_fg_color @theme_selected_fg_color;
+@define-color destructive_color @error_color;
+@define-color success_bg_color @success_color;
+@define-color success_fg_color @theme_fg_color;
+@define-color warning_bg_color @warning_color;
+@define-color warning_fg_color @theme_fg_color;
+@define-color error_bg_color @error_color;
+@define-color error_fg_color @theme_selected_fg_color;
+@define-color window_bg_color @theme_bg_color;
+@define-color window_fg_color @theme_fg_color;
+@define-color view_bg_color @theme_base_color;
+@define-color view_fg_color @theme_text_color;
+@define-color headerbar_bg_color @theme_bg_color;
+@define-color headerbar_fg_color @theme_fg_color;
+@define-color headerbar_border_color @border_color;
+@define-color headerbar_backdrop_color @theme_bg_color;
+@define-color headerbar_shade_color @medium_border_color;
+@define-color headerbar_darker_shade_color @darker_border_color;
+@define-color sidebar_bg_color @theme_bg_color;
+@define-color sidebar_fg_color @theme_fg_color;
+@define-color sidebar_backdrop_color @theme_bg_color;
+@define-color sidebar_shade_color @medium_border_color;
+@define-color sidebar_border_color @medium_border_color;
+@define-color secondary_sidebar_bg_color @theme_bg_color;
+@define-color secondary_sidebar_fg_color @theme_fg_color;
+@define-color secondary_sidebar_backdrop_color @theme_bg_color;
+@define-color secondary_sidebar_shade_color @medium_border_color;
+@define-color secondary_sidebar_border_color @medium_border_color;
+@define-color card_bg_color @theme_base_color;
+@define-color card_fg_color @theme_text_color;
+@define-color card_shade_color @separator_darker_color;
+@define-color dialog_bg_color @theme_bg_color;
+@define-color dialog_fg_color @theme_fg_color;
+@define-color popover_bg_color @theme_bg_color;
+@define-color popover_fg_color @theme_fg_color;
+@define-color popover_shade_color @border_color;
+@define-color thumbnail_bg_color @theme_base_color;
+@define-color thumbnail_fg_color @theme_text_color;
+@define-color shade_color @box_shadow_dark_color;
+@define-color scrollbar_outline_color @box_shadow_light_color;
+@define-color borders @border_color;
+@define-color unfocused_borders @medium_border_color;
+
+/**********************************************/
 /* Global style */
 /**********************************************/
 
 * {
-	-GtkMenu-horizontal-offset: -5px;
-	-GtkScrollbar-has-backward-stepper: true;
-	-GtkScrollbar-has-forward-stepper: true;
 	-gtk-icon-style: regular;
 
 	color: @theme_text_color;
@@ -98,7 +146,7 @@ label:disabled {
 .rubberband,
 view rubberband,
 rubberband {
-	background-color: alpha (@theme_selected_bg_color, 0.25);
+	background-color: alpha(@theme_selected_bg_color, 0.25);
 	border: 1px solid @theme_selected_bg_color;
 }
 
@@ -227,16 +275,37 @@ tooltip.background.solid-csd,
 	box-shadow: none;
 }
 
+/* Strip libadwaita top-bar chrome so Bluecurve headerbars own the full top strip */
+toolbarview > .top-bar,
+toolbarview > .top-bar.raised,
+toolbarview > .top-bar.raised.border,
+toolbarview > .top-bar:backdrop,
+toolbarview > .top-bar.raised:backdrop {
+	background: transparent;
+	box-shadow: none;
+	border: none;
+}
+
+toolbarview > .top-bar:backdrop > windowhandle,
+toolbarview > .top-bar headerbar:backdrop > windowhandle,
+headerbar:backdrop > windowhandle {
+	filter: none;
+}
+
 .background.csd headerbar,
-.background.solid-csd headerbar {
+.background.solid-csd headerbar,
+.background.csd toolbarview > .top-bar headerbar,
+.background.solid-csd toolbarview > .top-bar headerbar {
 	padding: 0;
 	margin: 0px -4px;
-	min-height: 19px;
+	min-height: 22px;
 
-	color: @theme_selected_fg_color;
+	color: @headerbar_active_text;
 
 	border-top: 1px solid @headerbar_active_top;
 	border-bottom: 1px solid @headerbar_active_bottom;
+	border-left: none;
+	border-right: none;
 
 	background:
 		-gtk-scaled(url("img/csd_stripes.png"), url("img/csd_stripes_hidpi.png")) repeat,
@@ -252,58 +321,200 @@ tooltip.background.solid-csd,
 	box-shadow: inset 0px 1px @headerbar_active_1, inset 0px -1px @headerbar_active_1;
 }
 
-.background.csd headerbar {
+/* Compact, unified height for libadwaita toolbarview headerbars (Nautilus, GNOME Settings, Text Editor) */
+.background.csd toolbarview > .top-bar headerbar,
+.background.solid-csd toolbarview > .top-bar headerbar {
+	min-height: 30px;
+}
+
+.background.csd headerbar,
+.background.csd toolbarview > .top-bar headerbar {
 	border-radius: 7px 7px 0px 0px;
 }
 
+/* Keep headerbar inner layout tight and pixel-efficient (override libadwaita 6px/7px padding bloat) */
+.background.csd headerbar > windowhandle > box,
+.background.solid-csd headerbar > windowhandle > box,
+.background.csd toolbarview > .top-bar headerbar > windowhandle > box,
+.background.solid-csd toolbarview > .top-bar headerbar > windowhandle > box {
+	padding: 0px 0px 0px 3px;
+}
+
+.background.csd headerbar > windowhandle > box:dir(rtl),
+.background.solid-csd headerbar > windowhandle > box:dir(rtl),
+.background.csd toolbarview > .top-bar headerbar > windowhandle > box:dir(rtl),
+.background.solid-csd toolbarview > .top-bar headerbar > windowhandle > box:dir(rtl) {
+	padding: 0px 3px 0px 0px;
+}
+
+.background.csd headerbar > windowhandle > box > box.start,
+.background.csd headerbar > windowhandle > box > box.end,
+.background.solid-csd headerbar > windowhandle > box > box.start,
+.background.solid-csd headerbar > windowhandle > box > box.end {
+	border-spacing: 2px;
+	margin: 0;
+}
+
+/* Seamless split-pane headerbars (AdwNavigationSplitView / AdwOverlaySplitView / paned titlebars) */
+.background.csd .sidebar-pane:dir(ltr) headerbar,
+.background.solid-csd .sidebar-pane:dir(ltr) headerbar,
+.background.csd .sidebar-pane:dir(ltr) toolbarview > .top-bar headerbar,
+.background.solid-csd .sidebar-pane:dir(ltr) toolbarview > .top-bar headerbar,
+.background.csd paned:dir(ltr) > headerbar:first-child:not(:last-child),
+.background.csd .titlebar:dir(ltr) headerbar:first-child:not(:last-child) {
+	margin: 0px 0px 0px -4px;
+	border-radius: 7px 0px 0px 0px;
+	border-right: 1px solid @headerbar_active_bottom;
+}
+
+.background.csd .sidebar-pane:dir(ltr) headerbar > windowhandle > box,
+.background.solid-csd .sidebar-pane:dir(ltr) headerbar > windowhandle > box {
+	padding: 0px 3px;
+}
+
+.background.csd .content-pane:dir(ltr) headerbar,
+.background.solid-csd .content-pane:dir(ltr) headerbar,
+.background.csd .content-pane:dir(ltr) toolbarview > .top-bar headerbar,
+.background.solid-csd .content-pane:dir(ltr) toolbarview > .top-bar headerbar,
+.background.csd paned:dir(ltr) > headerbar:last-child:not(:first-child),
+.background.csd .titlebar:dir(ltr) headerbar:last-child:not(:first-child) {
+	margin: 0px -4px 0px 0px;
+	border-radius: 0px 7px 0px 0px;
+}
+
+.background.csd .sidebar-pane:dir(rtl) headerbar,
+.background.solid-csd .sidebar-pane:dir(rtl) headerbar,
+.background.csd .sidebar-pane:dir(rtl) toolbarview > .top-bar headerbar,
+.background.solid-csd .sidebar-pane:dir(rtl) toolbarview > .top-bar headerbar {
+	margin: 0px -4px 0px 0px;
+	border-radius: 0px 7px 0px 0px;
+	border-left: 1px solid @headerbar_active_bottom;
+}
+
+.background.csd .content-pane:dir(rtl) headerbar,
+.background.solid-csd .content-pane:dir(rtl) headerbar,
+.background.csd .content-pane:dir(rtl) toolbarview > .top-bar headerbar,
+.background.solid-csd .content-pane:dir(rtl) toolbarview > .top-bar headerbar {
+	margin: 0px 0px 0px -4px;
+	border-radius: 7px 0px 0px 0px;
+}
+
+/* Collapsed split view behaves like a single full-width headerbar */
+.background.csd navigation-split-view.collapsed .sidebar-pane headerbar,
+.background.csd navigation-split-view.collapsed .content-pane headerbar,
+.background.csd overlay-split-view.collapsed .content-pane headerbar {
+	margin: 0px -4px;
+	border-radius: 7px 7px 0px 0px;
+	border-left: none;
+	border-right: none;
+}
+
+.background.solid-csd headerbar,
+.background.solid-csd .sidebar-pane headerbar,
+.background.solid-csd .content-pane headerbar {
+	border-radius: 0px;
+}
+
+/* Non-top-bar / nested headerbars (e.g. inside sheets or popovers) */
+popover headerbar {
+	margin: 0;
+	border-radius: 0;
+}
+
 .background.csd.maximized headerbar,
-.background.solid-csd.maximized headerbar {
+.background.solid-csd.maximized headerbar,
+.background.csd.maximized .sidebar-pane headerbar,
+.background.csd.maximized .content-pane headerbar,
+.background.solid-csd.maximized .sidebar-pane headerbar,
+.background.solid-csd.maximized .content-pane headerbar,
+.background.csd.maximized toolbarview > .top-bar headerbar,
+.background.solid-csd.maximized toolbarview > .top-bar headerbar {
 	/* We remove all margins when the window is maximised */
 	margin: 0px;
-	padding-top: 1px;
+	padding-top: 0px;
 	border-radius: 0px;
-	border: 1px solid @wm_border;
+	border-top: 1px solid @wm_border;
 	border-bottom: 1px solid @headerbar_active_bottom;
 
 	box-shadow: inset 0px 2px @headerbar_active_1, inset 0px 1px @headerbar_active_top, inset 0px -1px @headerbar_active_1;
 }
 
 .background.csd headerbar image,
-.background.solid-csd headerbar image {
+.background.csd headerbar arrow,
+.background.solid-csd headerbar image,
+.background.solid-csd headerbar arrow {
 	color: @headerbar_active_text;
-	/*-gtk-icon-transform: scale(0.75);*/
 	-gtk-icon-style: symbolic;
 }
 
-.background.csd headerbar > separator,
-.background.csd headerbar > .horizontal > separator,
-.background.solid-csd headerbar > separator,
-.background.solid-csd headerbar > .horizontal > separator  {
+/* Reset all separators inside headerbars (prevents L-shaped border artifacts on spacers and splitbuttons) */
+.background.csd headerbar separator,
+.background.solid-csd headerbar separator {
 	background: none;
 	padding: 0;
-	margin: 0px;
+	margin: 0;
 	border: none;
+	box-shadow: none;
 }
 
+.background.csd headerbar separator.spacer,
+.background.solid-csd headerbar separator.spacer {
+	min-width: 4px;
+	min-height: 0;
+}
+
+.background.csd headerbar splitbutton > separator,
+.background.solid-csd headerbar splitbutton > separator {
+	min-width: 1px;
+	margin: 4px 0;
+	background-color: alpha(@headerbar_active_top, 0.45);
+}
+
+/* Window controls tray (recessed Bluecurve corner block) */
 .background.csd headerbar windowcontrols,
 .background.solid-csd headerbar windowcontrols {
-	margin: -1px 0px -1px 0px;
-	padding: 0 2px;
+	margin: 0;
+	padding: 0 4px;
+	border-spacing: 2px;
 	border-bottom: 1px solid @headerbar_active_outer_bottom;
 	border-left: 1px solid @headerbar_active_outer_side;
+	border-radius: 0px 6px 0px 0px;
 	background: linear-gradient(to bottom,
 		@headerbar_active_outer_1 80%,
 		@headerbar_active_outer_2);
 }
 
+.background.csd headerbar windowcontrols.start:not(.empty),
+.background.solid-csd headerbar windowcontrols.start:not(.empty) {
+	margin: 0 3px 0 -3px;
+	border-left: none;
+	border-right: 1px solid @headerbar_active_outer_side;
+	border-radius: 6px 0px 0px 0px;
+}
+
+.background.csd headerbar windowcontrols.empty,
+.background.solid-csd headerbar windowcontrols.empty {
+	margin: 0;
+	padding: 0;
+	border: none;
+	background: none;
+	border-radius: 0;
+}
+
+.background.csd.maximized headerbar windowcontrols,
+.background.solid-csd.maximized headerbar windowcontrols,
+.background.solid-csd headerbar windowcontrols {
+	border-radius: 0;
+}
+
 .background.csd headerbar > menubar,
-.background.solid-csd headerbar > menubar  {
+.background.solid-csd headerbar > menubar {
 	border: 0;
 	padding: 0 1px 0 3px;
 }
 
 .background.csd.maximized headerbar > menubar,
-.background.solid-csd.maximized headerbar > menubar  {
+.background.solid-csd.maximized headerbar > menubar {
 	padding: 0 1px;
 }
 
@@ -321,54 +532,50 @@ tooltip.background.solid-csd,
 	border: 0;
 }
 
-.background.csd headerbar button > label,
-.background.csd headerbar button > box > label,
+/* Ensure ALL labels, titles, subtitles, and windowtitle nodes in headerbars are crisp white */
+.background.csd headerbar label,
+.background.csd headerbar windowtitle label,
 .background.csd headerbar label.title,
 .background.csd headerbar label.subtitle,
-.background.csd headerbar menubar > menuitem > label,
-.background.csd headerbar checkbutton > label,
-.background.csd headerbar radiobutton > label,  
-.background.solid-csd headerbar button > label,
-.background.solid-csd headerbar button > box > label,
+.background.solid-csd headerbar label,
+.background.solid-csd headerbar windowtitle label,
 .background.solid-csd headerbar label.title,
-.background.solid-csd headerbar label.subtitle,
-.background.solid-csd headerbar menubar > menuitem > label,
-.background.solid-csd headerbar checkbutton > label,
-.background.solid-csd headerbar radiobutton > label {
+.background.solid-csd headerbar label.subtitle {
 	color: @headerbar_active_text;
 	text-shadow: @headerbar_active_text_shadow 1px 1px;
 }
 
+.background.csd headerbar windowtitle,
+.background.solid-csd headerbar windowtitle {
+	margin-top: 0;
+	margin-bottom: 0;
+	min-height: 0;
+}
+
+.background.csd headerbar .subtitle,
+.background.csd headerbar windowtitle .subtitle,
+.background.solid-csd headerbar .subtitle,
+.background.solid-csd headerbar windowtitle .subtitle {
+	opacity: 0.95;
+	font-size: 85%;
+}
+
 .background.csd headerbar label.title,
 .background.solid-csd headerbar label.title,
+.background.csd headerbar windowtitle .title,
+.background.solid-csd headerbar windowtitle .title,
 .background.csd headerbar button:checked,
 .background.solid-csd headerbar button:checked {
 	font-weight: bold;
 }
 
-.background.csd headerbar:backdrop button > label,
-.background.csd headerbar:backdrop button > box > label,
-.background.csd headerbar:backdrop label.title,
-.background.csd headerbar:backdrop label.subtitle,
-.background.csd headerbar:backdrop menubar > menuitem > label,
-.background.csd headerbar:backdrop checkbutton > label,
-.background.csd headerbar:backdrop radiobutton > label,
-.background.solid-csd headerbar:backdrop button > label,
-.background.solid-csd headerbar:backdrop button > box > label,
-.background.solid-csd headerbar:backdrop label.title,
-.background.solid-csd headerbar:backdrop label.subtitle,
-.background.solid-csd headerbar:backdrop menubar > menuitem > label,
-.background.solid-csd headerbar:backdrop checkbutton > label,
-.background.solid-csd headerbar:backdrop radiobutton > label {
-	color: @insensitive_fg_color;
-	text-shadow: none;
-}
-
+/* Backdrop (unfocused) headerbar state */
 .background.csd headerbar:backdrop,
-.background.solid-csd headerbar:backdrop {
+.background.solid-csd headerbar:backdrop,
+.background.csd toolbarview > .top-bar headerbar:backdrop,
+.background.solid-csd toolbarview > .top-bar headerbar:backdrop {
 	color: @insensitive_fg_color;
-	border-top: 0;
-	padding-top: 1px;
+	border-top: 1px solid @headerbar_backdrop_top;
 	border-bottom: 1px solid @headerbar_backdrop_bottom;
 
 	background:
@@ -381,99 +588,230 @@ tooltip.background.solid-csd,
 	box-shadow: none;
 }
 
+.background.csd .sidebar-pane:dir(ltr) headerbar:backdrop,
+.background.solid-csd .sidebar-pane:dir(ltr) headerbar:backdrop {
+	border-right: 1px solid @headerbar_backdrop_bottom;
+}
+
+.background.csd .sidebar-pane:dir(rtl) headerbar:backdrop,
+.background.solid-csd .sidebar-pane:dir(rtl) headerbar:backdrop {
+	border-left: 1px solid @headerbar_backdrop_bottom;
+}
+
 .background.csd.maximized headerbar:backdrop,
-.background.solid-csd.maximized headerbar:backdrop {
+.background.solid-csd.maximized headerbar:backdrop,
+.background.csd.maximized .sidebar-pane headerbar:backdrop,
+.background.csd.maximized .content-pane headerbar:backdrop {
 	/* We remove all margins when the window is maximised */
 	margin: 0px;
-	padding-top: 1px;
+	padding-top: 0px;
 	border-radius: 0px;
-	border: 1px solid @wm_border;
+	border-top: 1px solid @wm_border;
 	border-bottom: 1px solid @headerbar_backdrop_bottom;
 	box-shadow: none;
 }
 
+.background.csd headerbar:backdrop label,
+.background.csd headerbar:backdrop windowtitle label,
+.background.csd headerbar:backdrop label.title,
+.background.csd headerbar:backdrop label.subtitle,
+.background.solid-csd headerbar:backdrop label,
+.background.solid-csd headerbar:backdrop windowtitle label,
+.background.solid-csd headerbar:backdrop label.title,
+.background.solid-csd headerbar:backdrop label.subtitle {
+	color: @insensitive_fg_color;
+	text-shadow: none;
+}
+
 .background.csd headerbar:backdrop image,
-.background.solid-csd headerbar:backdrop image {
+.background.csd headerbar:backdrop arrow,
+.background.solid-csd headerbar:backdrop image,
+.background.solid-csd headerbar:backdrop arrow {
 	color: @insensitive_fg_color;
 }
 
 .background.csd headerbar:backdrop windowcontrols,
 .background.solid-csd headerbar:backdrop windowcontrols {
-	padding-left: 4px;
-	padding-bottom: 1px;
-	border: 0;
+	padding: 0 4px;
+	border: none;
+	border-left: 1px solid @headerbar_backdrop_bottom;
 	background: none;
 }
 
+.background.csd headerbar:backdrop windowcontrols.start:not(.empty),
+.background.solid-csd headerbar:backdrop windowcontrols.start:not(.empty) {
+	border-left: none;
+	border-right: 1px solid @headerbar_backdrop_bottom;
+}
+
+.background.csd headerbar:backdrop windowcontrols.empty,
+.background.solid-csd headerbar:backdrop windowcontrols.empty {
+	border: none;
+	padding: 0;
+}
+
+/* Tactile 2000s Bluecurve buttons inside headerbars */
 .background.csd headerbar button,
 .background.solid-csd headerbar button {
-	margin: 0 5px;
-	padding: 0;
-	border: 0;
+	margin: 2px 1px;
+	padding: 1px 4px;
+	border: 1px solid transparent;
+	border-radius: 0;
 	outline: 0;
-	color: @theme_selected_fg_color;
+	color: @headerbar_active_text;
 	background: none;
 	box-shadow: none;
-	min-width: 0px;
-	min-height: 0px;
+	min-width: 22px;
+	min-height: 22px;
 }
 
 .background.csd headerbar > .horizontal.right separator + button,
 .background.solid-csd headerbar > .horizontal.right separator + button,
 .background.csd headerbar > .horizontal.left:dir(rtl) separator + button,
 .background.solid-csd headerbar > .horizontal.left:dir(rtl) separator + button {
-	margin-left: -8px;
-}	
+	margin-left: 0;
+}
 
 .background.csd headerbar button > image,
 .background.solid-csd headerbar button > image {
 	-gtk-icon-transform: initial;
-	background: initial;
+	background: none;
 }
 
-.background.csd headerbar button:focus,
+.background.csd headerbar button:hover,
+.background.solid-csd headerbar button:hover,
 .background.csd headerbar button:focus:hover,
+.background.solid-csd headerbar button:focus:hover {
+	padding: 1px 4px;
+	border: 1px solid @headerbar_active_outer_side;
+	border-radius: 0;
+	outline: 0;
+	background: linear-gradient(to bottom,
+		alpha(@headerbar_active_top, 0.35),
+		alpha(@headerbar_active_3, 0.15));
+	box-shadow: inset 1px 1px alpha(@box_shadow_light_color, 0.45), inset -1px -1px alpha(black, 0.25);
+}
+
 .background.csd headerbar button:active,
 .background.csd headerbar button:active:hover,
 .background.csd headerbar button:active:focus:hover,
-.background.csd headerbar button:hover,
-.background.csd headerbar button:disabled,
 .background.csd headerbar button:checked,
 .background.csd headerbar button:checked:hover,
 .background.csd headerbar button.toggle:checked,
 .background.csd headerbar button.toggle:checked:hover,
-.background.csd headerbar button.default,
-.background.solid-csd headerbar button:focus,
-.background.solid-csd headerbar button:focus:hover,
 .background.solid-csd headerbar button:active,
 .background.solid-csd headerbar button:active:hover,
 .background.solid-csd headerbar button:active:focus:hover,
-.background.solid-csd headerbar button:hover,
-.background.solid-csd headerbar button:disabled,
 .background.solid-csd headerbar button:checked,
 .background.solid-csd headerbar button:checked:hover,
 .background.solid-csd headerbar button.toggle:checked,
-.background.solid-csd headerbar button.toggle:checked:hover,
-.background.solid-csd headerbar button.default {
-	padding: 0;
-	border: 0;
+.background.solid-csd headerbar button.toggle:checked:hover {
+	padding: 1px 4px;
+	border: 1px solid @headerbar_active_bottom;
+	border-radius: 0;
 	outline: 0;
+	background: alpha(@headerbar_active_bottom, 0.35);
+	box-shadow: inset 1px 1px alpha(black, 0.35), inset -1px -1px alpha(@headerbar_active_top, 0.35);
+}
+
+.background.csd headerbar button:focus,
+.background.solid-csd headerbar button:focus,
+.background.csd headerbar button.default,
+.background.solid-csd headerbar button.default {
+	padding: 1px 4px;
+	border: 1px solid transparent;
+	border-radius: 0;
+	outline: 1px dotted alpha(@headerbar_active_text, 0.7);
+	outline-offset: -3px;
 	background: none;
 	box-shadow: none;
 }
 
+.background.csd headerbar button:disabled,
+.background.solid-csd headerbar button:disabled {
+	padding: 1px 4px;
+	border: 1px solid transparent;
+	border-radius: 0;
+	outline: 0;
+	background: none;
+	box-shadow: none;
+	opacity: 0.45;
+}
+
+.background.csd headerbar button:disabled label,
+.background.solid-csd headerbar button:disabled label {
+	color: @headerbar_active_text;
+	text-shadow: none;
+}
+
+.background.csd headerbar:backdrop button:hover,
+.background.solid-csd headerbar:backdrop button:hover {
+	border: 1px solid @border_color;
+	background: alpha(@prelight_color, 0.5);
+	box-shadow: inset 1px 1px @box_shadow_light_color, inset -1px -1px @box_shadow_dark_color;
+}
+
+.background.csd headerbar:backdrop button:checked,
+.background.csd headerbar:backdrop button:active,
+.background.solid-csd headerbar:backdrop button:checked,
+.background.solid-csd headerbar:backdrop button:active {
+	border: 1px solid @border_color;
+	background: alpha(@darker_color, 0.6);
+	box-shadow: inset 1px 1px @box_shadow_dark_color, inset -1px -1px @box_shadow_light_color;
+}
+
+/* Split buttons and linked buttons inside headerbar */
+.background.csd headerbar splitbutton,
+.background.solid-csd headerbar splitbutton {
+	margin: 2px 1px;
+	padding: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+}
+
+.background.csd headerbar splitbutton > button,
+.background.csd headerbar splitbutton > menubutton > button,
+.background.solid-csd headerbar splitbutton > button,
+.background.solid-csd headerbar splitbutton > menubutton > button {
+	margin: 0;
+	min-height: 22px;
+	min-width: 20px;
+}
+
+/* Keep window control buttons exact 18x16px Bluecurve sprites centered in the tray */
+.background.csd headerbar windowcontrols > button,
+.background.solid-csd headerbar windowcontrols > button,
 .background.csd headerbar button.minimize,
 .background.csd headerbar button.maximize,
 .background.csd headerbar button.close,
 .background.solid-csd headerbar button.minimize,
 .background.solid-csd headerbar button.maximize,
 .background.solid-csd headerbar button.close {
-	margin: 2px 1px -2px;
-	padding: 0px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	outline: 0;
+	border-radius: 0;
+	box-shadow: none;
 	min-width: 18px;
 	min-height: 16px;
 }
 
+.background.csd headerbar windowcontrols > button:hover,
+.background.csd headerbar windowcontrols > button:active,
+.background.csd headerbar windowcontrols > button:focus,
+.background.solid-csd headerbar windowcontrols > button:hover,
+.background.solid-csd headerbar windowcontrols > button:active,
+.background.solid-csd headerbar windowcontrols > button:focus {
+	padding: 0;
+	border: 0;
+	outline: 0;
+	box-shadow: none;
+}
+
+.background.csd headerbar windowcontrols > button > image,
+.background.solid-csd headerbar windowcontrols > button > image,
 .background.csd headerbar button.minimize > image,
 .background.csd headerbar button.maximize > image,
 .background.csd headerbar button.close > image,
@@ -481,6 +819,12 @@ tooltip.background.solid-csd,
 .background.solid-csd headerbar button.maximize > image,
 .background.solid-csd headerbar button.close > image {
 	color: transparent;
+	background: none;
+	border-radius: 0;
+	padding: 0;
+	margin: 0;
+	min-width: 0;
+	min-height: 0;
 }
 
 .background.csd headerbar button.minimize,
@@ -1003,10 +1347,12 @@ tooltip.background,
 	padding: 4px;
 	border-style: solid;
 	border-width: 1px;
+	border-radius: 0;
 	border-color: @theme_tooltip_border_color;
 	background-color: @theme_tooltip_bg_color;
 	color: @theme_tooltip_fg_color;
 	text-shadow: none;
+	box-shadow: none;
 }
 
 tooltip *,
@@ -1052,8 +1398,9 @@ button spinner:checked {
 
 button {
 	background-color: @theme_bg_color;
-	padding: 4px;
+	padding: 4px 6px;
 	border: 1px solid @darker_border_color;
+	border-radius: 0;
 	box-shadow: inset -1px -1px @box_shadow_dark_color, inset 1px 1px @box_shadow_light_color;
 }
 
@@ -1069,6 +1416,7 @@ button:focus {
 button.flat, .appmenu, .minimize, .maximize, .close {
 	background-color: transparent;
 	border: 1px solid transparent;
+	border-radius: 0;
 	box-shadow: none;
 }
 
@@ -1091,11 +1439,11 @@ button:checked:hover, button:active:hover {
 button:disabled, spinbutton:disabled {
 	color: @insensitive_fg_color;
 	background-color: @insensitive_bg_color;
-	-gtk-icon-effect: dim;
+	-gtk-icon-filter: opacity(0.5);
 }
 
 button.flat:disabled, .titlebutton:disabled {
-	background-color: @theme_bg_color;
+	background-color: transparent;
 	border: 1px solid transparent;
 	box-shadow: none;
 }
@@ -1114,7 +1462,7 @@ button.link:visited label {
 }
 
 button.flat.link:disabled label {
-	color: @insensitive_fg_color
+	color: @insensitive_fg_color;
 }
 
 toolbar .image-button {
@@ -1150,25 +1498,79 @@ menubar {
 	border-bottom: 1px solid @trough_bg_color;
 }
 
-menu, popover {
+menu {
 	border: 1px solid @border_color;
 	padding: 0px;
+}
+
+/* GTK4 popovers use transparent outer wrapper; paint Bluecurve bevel on > contents and > arrow */
+popover,
+popover.background,
+popover.menu,
+popover.menu.background {
+	background: transparent;
+	border: none;
+	box-shadow: none;
+	padding: 0;
+}
+
+popover > arrow {
+	background-color: @theme_bg_color;
+	border: 1px solid @border_color;
+	box-shadow: none;
+}
+
+popover > contents {
+	background-color: @theme_bg_color;
+	color: @theme_fg_color;
+	border: 1px solid @border_color;
+	border-radius: 0;
+	padding: 4px;
+	box-shadow: inset -1px -1px @box_shadow_dark_color, inset 1px 1px @box_shadow_light_color, 2px 2px 5px alpha(black, 0.25);
+}
+
+popover.menu > contents {
+	padding: 3px 2px;
+	min-width: 140px;
+}
+
+popover.menu > contents > stack > box,
+popover.menu > contents > scrolledwindow > viewport > stack > box {
+	padding: 0;
 }
 
 popover.menu scrolledwindow,
 popover.menu viewport {
 	border: 0;
+	background: transparent;
 }
 
 popover.menu viewport {
-	padding: 3px 2px;
-	box-shadow: inset -1px -1px @box_shadow_dark_color, inset 1px 1px @box_shadow_light_color;
+	padding: 0;
+	box-shadow: none;
+}
+
+popover.menu separator {
+	margin: 3px 2px;
+	min-height: 0;
+	border-top: 1px solid @separator_darker_color;
+	border-bottom: 1px solid @box_shadow_light_color;
+	border-left: none;
+	border-right: none;
+	background: none;
 }
 
 /* Set menu item padding */
-item, popover modelbutton {
-	padding: 3px 5px 3px 0px;
+item,
+popover modelbutton,
+popover.menu modelbutton {
+	min-height: 20px;
+	padding: 2px 8px;
 	border: 1px solid transparent;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: @theme_fg_color;
 }
 
 menubar > item {
@@ -1178,9 +1580,13 @@ menubar > item {
 item:selected,
 item:hover,
 popover modelbutton:selected,
-popover modelbutton:hover {
+popover modelbutton:hover,
+popover.menu modelbutton:selected,
+popover.menu modelbutton:hover,
+popover.menu modelbutton:active {
 	color: @theme_selected_fg_color;
 	border: 1px solid @menuitem_border_color;
+	border-radius: 0;
 	box-shadow: inset -1px -1px @menuitem_dark_color, inset 1px 1px @menuitem_light_color;
 	background: linear-gradient(
 		to bottom,
@@ -1189,27 +1595,35 @@ popover modelbutton:hover {
 	) border-box;
 }
 
+popover.menu modelbutton:disabled {
+	color: @insensitive_fg_color;
+	background: transparent;
+	border-color: transparent;
+	box-shadow: none;
+}
+
+popover.menu modelbutton accelerator {
+	color: @insensitive_fg_color;
+	margin-left: 16px;
+}
+
+popover.menu modelbutton:hover accelerator,
+popover.menu modelbutton:selected accelerator,
+popover.menu modelbutton:active accelerator {
+	color: @theme_selected_fg_color;
+}
+
 popover modelbutton > box {
-	min-width: 24px; /* Stops the menu items from being bunched up */
+	min-width: 16px;
 }
 
 /* Set margin of menu item labels */
 popover modelbutton > label {
-	margin: 0 25px 0 6px;
-}
-
-/* Set margin of menu item images */
-popover modelbutton > image {
-	margin: 0 0 0 -16px;
-}
-
-/* offset contents of menu items */
-popover modelbutton > *:first-child {
-	margin: 0 0 0 -3px;
+	margin: 0 12px 0 4px;
 }
 
 popover modelbutton > label:dir(rtl) {
-	margin: 0 0 0 25px;
+	margin: 0 4px 0 12px;
 }
 
 /* Set menu item label colors */
@@ -1217,9 +1631,60 @@ item:hover > *,
 item:selected > *,
 popover modelbutton:hover > *,
 popover modelbutton:selected > *,
+popover modelbutton:active > *,
+popover.menu modelbutton:hover label,
+popover.menu modelbutton:selected label,
+popover.menu modelbutton:hover image,
+popover.menu modelbutton:selected image,
 combobox popover modelbutton.flat:hover cellview,
 combobox popover modelbutton.flat:selected cellview {
 	color: @theme_selected_fg_color;
+}
+
+/* Inline and circular button rows inside libadwaita menus (e.g. Nautilus zoom / cut-copy-paste) */
+popover.menu box.inline-buttons,
+popover.menu box.circular-buttons {
+	padding: 3px 4px;
+	border-spacing: 3px;
+}
+
+popover.menu box.inline-buttons button.image-button.model,
+popover.menu box.circular-buttons button.circular.image-button.model {
+	min-height: 24px;
+	min-width: 24px;
+	padding: 2px 4px;
+	border-radius: 0;
+	background-color: @theme_bg_color;
+	border: 1px solid @darker_border_color;
+	box-shadow: inset -1px -1px @box_shadow_dark_color, inset 1px 1px @box_shadow_light_color;
+}
+
+popover.menu box.inline-buttons button.image-button.model:hover,
+popover.menu box.circular-buttons button.circular.image-button.model:hover,
+popover.menu box.inline-buttons button.image-button.model:selected,
+popover.menu box.circular-buttons button.circular.image-button.model:selected {
+	background-color: @prelight_color;
+	border: 1px solid @darker_border_color;
+	box-shadow: inset -1px -1px @box_shadow_dark_color, inset 1px 1px @box_shadow_light_color;
+	color: @theme_text_color;
+}
+
+popover.menu box.inline-buttons button.image-button.model:hover *,
+popover.menu box.circular-buttons button.circular.image-button.model:hover * {
+	color: @theme_text_color;
+}
+
+popover.menu list,
+popover.menu listview {
+	padding: 0;
+	background: transparent;
+}
+
+popover.menu list > row,
+popover.menu listview > row {
+	border-radius: 0;
+	min-height: 22px;
+	padding: 2px 8px;
 }
 
 /**********************************************/
@@ -1698,24 +2163,66 @@ levelbar.horizontal block.filled,
 /* Scrollbar trough */
 /**********************************************/
 
-scrollbar trough {
+scrollbar,
+scrollbar.overlay-indicator {
+	background: transparent;
+	border: none;
+	box-shadow: none;
+	padding: 0;
+}
+
+scrollbar trough,
+scrollbar > range > trough,
+scrollbar.overlay-indicator > range > trough,
+scrollbar.overlay-indicator.hovering > range > trough,
+scrollbar.overlay-indicator:not(.hovering) > range > trough,
+scrollbar.horizontal > range > trough,
+scrollbar.vertical > range > trough,
+scrollbar.overlay-indicator.horizontal:not(.hovering) > range > trough,
+scrollbar.overlay-indicator.vertical:not(.hovering) > range > trough {
 	background-color: @trough_bg_color;
 	border: 1px solid @border_color;
+	border-radius: 0;
+	margin: 0;
+	outline: none;
+	transition: none;
 }
 
 /**********************************************/
 /* Scrollbar slider */
 /**********************************************/
 
-scrollbar slider {
+scrollbar slider,
+scrollbar > range > trough > slider,
+scrollbar.overlay-indicator > range > trough > slider,
+scrollbar.overlay-indicator:not(.hovering) > range > trough > slider,
+scrollbar.overlay-indicator.hovering > range > trough > slider {
 	background-color: @theme_bg_color;
 	margin: -1px;
 	border: 1px solid @darker_border_color;
+	border-radius: 0;
+	outline: none;
 	box-shadow: inset -1px -1px @box_shadow_dark_color, inset 1px 1px @box_shadow_light_color;
 	padding: 1px;
+	transition: none;
 }
 
-scrollbar slider:hover {
+scrollbar.vertical > range > trough > slider,
+scrollbar.overlay-indicator.vertical > range > trough > slider,
+scrollbar.overlay-indicator.vertical:not(.hovering) > range > trough > slider {
+	min-width: 11px;
+	min-height: 26px;
+}
+
+scrollbar.horizontal > range > trough > slider,
+scrollbar.overlay-indicator.horizontal > range > trough > slider,
+scrollbar.overlay-indicator.horizontal:not(.hovering) > range > trough > slider {
+	min-width: 26px;
+	min-height: 11px;
+}
+
+scrollbar slider:hover,
+scrollbar > range > trough > slider:hover {
 	background-color: @prelight_color;
 }
 
@@ -1833,11 +2340,21 @@ scrolledwindow scrollbar.vertical {
 /**********************************************/
 
 entry,
+searchentry,
 spinbutton text {
 	background-color: @theme_base_color;
 	padding: 3px;
 	border: 1px solid @border_color;
+	border-radius: 0;
 	box-shadow: inset 1px 1px @entry_shadow_color;
+	min-height: 22px;
+}
+
+entry:focus-within,
+searchentry:focus-within {
+	outline: none;
+	border-color: @darker_border_color;
+	box-shadow: inset 1px 1px @entry_shadow_color, 0 0 0 1px alpha(@theme_selected_bg_color, 0.35);
 }
 
 entry:disabled,
@@ -2488,6 +3005,12 @@ paned.horizontal > separator:hover {
 /* Check, radio */
 /**********************************************/
 
+checkbutton, radiobutton {
+	border-radius: 0;
+	padding: 2px;
+	border-spacing: 4px;
+}
+
 checkbutton:hover, checkbutton:active:focus, radiobutton:hover, radiobutton:active:focus {
 	background-color: @prelight_color;
 }
@@ -2506,12 +3029,43 @@ checkbutton:focus label, radiobutton:focus label {
 	border-color: @outline_color;
 }
 
-check, radio {
+check,
+radio {
 	-gtk-icon-source: none;
 	min-width: 16px;
 	min-height: 16px;
-	margin: 3px 0px 2px 1px;
+	margin: 2px 0px 2px 1px;
+	padding: 0;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	outline: none;
 	background-position: 0 0;
+	transition: none;
+}
+
+checkbutton check,
+checkbutton radio,
+check:hover,
+radio:hover,
+check:active,
+radio:active,
+check:checked,
+radio:checked,
+check:indeterminate,
+radio:indeterminate,
+check:disabled,
+radio:disabled {
+	-gtk-icon-source: none;
+	min-width: 16px;
+	min-height: 16px;
+	margin: 2px 0px 2px 1px;
+	padding: 0;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	outline: none;
+	transition: none;
 }
 
 check:active, check:active:focus, radio:active, radio:active:focus {
@@ -3435,21 +3989,39 @@ popover radio:disabled:indeterminate {
 /**********************************************/
 
 switch {
-	background-color: @darker_color;
+	min-width: 56px;
+	min-height: 22px;
+	padding: 0;
 	border: 1px solid @border_color;
-	min-width: 76px;
-	min-height: 25px;
+	border-radius: 0;
+	box-shadow: inset 1px 1px @box_shadow_dark_color, inset -1px -1px @box_shadow_light_color;
+	background:
+		linear-gradient(@button_icon_color, @button_icon_color) 37px 6px / 5px 2px no-repeat, /* O top */
+		linear-gradient(@button_icon_color, @button_icon_color) 37px 12px / 5px 2px no-repeat, /* O bottom */
+		linear-gradient(@button_icon_color, @button_icon_color) 36px 7px / 2px 6px no-repeat, /* O left */
+		linear-gradient(@button_icon_color, @button_icon_color) 41px 7px / 2px 6px no-repeat, /* O right */
+		@darker_color;
+	transition: none;
 }
 
-switch:checked {
+switch:hover {
+	background-color: @darker_color;
+}
+
+switch:checked,
+switch:checked:hover,
+switch:checked:active {
 	color: @theme_selected_fg_color;
 	border: 1px solid @menuitem_border_color;
+	border-radius: 0;
 	box-shadow: inset -1px -1px @menuitem_dark_color, inset 1px 1px @menuitem_light_color;
-	background: linear-gradient(
-		to bottom,
-		@menuitem_top_color 1px,
-		@menuitem_bottom_color
-	) border-box;
+	background:
+		linear-gradient(@theme_selected_fg_color, @theme_selected_fg_color) 13px 6px / 2px 8px no-repeat, /* I */
+		linear-gradient(
+			to bottom,
+			@menuitem_top_color 1px,
+			@menuitem_bottom_color
+		) border-box;
 }
 
 switch:disabled {
@@ -3458,24 +4030,33 @@ switch:disabled {
 	background-color: @insensitive_bg_color;
 	color: @insensitive_fg_color;
 	border: 1px solid @medium_border_color;
+	filter: none;
 }
 
-switch slider {
-	background-color: @theme_bg_color;
-	background-repeat: no-repeat;
-	background-position: center center;
+switch slider,
+switch > slider,
+switch:checked > slider {
+	min-width: 26px;
+	min-height: 20px;
+	background: @theme_bg_color;
 	border: 1px solid @darker_border_color;
-	padding: 1px;
+	border-radius: 0;
+	padding: 0;
 	box-shadow: inset -1px -1px @box_shadow_dark_color, inset 1px 1px @box_shadow_light_color;
 	margin: -1px;
+	transition: none;
 }
 
-switch:disabled slider {
-	background-color: @insensitive_bg_color;
+switch:disabled slider,
+switch:disabled > slider {
+	background: @insensitive_bg_color;
+	box-shadow: inset -1px -1px @box_shadow_dark_color, inset 1px 1px @box_shadow_light_color;
 }
 
-switch:hover slider {
-	background-color: @prelight_color;
+switch:hover slider,
+switch:hover > slider,
+switch:active > slider {
+	background: @prelight_color;
 }
 /**********************************************/
 /* Combobox */
@@ -3526,12 +4107,12 @@ combobox arrow {
 		linear-gradient(@button_icon_color, @button_icon_color) calc(50% - 3.5px) calc(50% - 2px) / 3px 1px no-repeat,
 		linear-gradient(@button_icon_color, @button_icon_color) calc(50% + 4.5px) calc(50% - 2px) / 3px 1px no-repeat,
 		linear-gradient(@button_icon_color, @button_icon_color) calc(50% - 3.5px) calc(50% - 3px) / 1px 1px no-repeat,
-		linear-gradient(@button_icon_color, @button_icon_color) calc(50% + 4.5px) calc(50% - 3px) / 1px 1px no-repeat,
+		linear-gradient(@button_icon_color, @button_icon_color) calc(50% + 4.5px) calc(50% - 3px) / 1px 1px no-repeat;
 }
 
 combobox button:hover arrow,
-combobox button:checked arrow, 
-combobox button:active arrow, 
+combobox button:checked arrow,
+combobox button:active arrow,
 combobox button:active:focus arrow {
 	background:
 		linear-gradient(@button_icon_hover_color, @button_icon_hover_color) calc(50% + 0.5px) calc(50% + 3px) / 1px 1px no-repeat,
@@ -3543,7 +4124,7 @@ combobox button:active:focus arrow {
 		linear-gradient(@button_icon_hover_color, @button_icon_hover_color) calc(50% - 3.5px) calc(50% - 2px) / 3px 1px no-repeat,
 		linear-gradient(@button_icon_hover_color, @button_icon_hover_color) calc(50% + 4.5px) calc(50% - 2px) / 3px 1px no-repeat,
 		linear-gradient(@button_icon_hover_color, @button_icon_hover_color) calc(50% - 3.5px) calc(50% - 3px) / 1px 1px no-repeat,
-		linear-gradient(@button_icon_hover_color, @button_icon_hover_color) calc(50% + 4.5px) calc(50% - 3px) / 1px 1px no-repeat,
+		linear-gradient(@button_icon_hover_color, @button_icon_hover_color) calc(50% + 4.5px) calc(50% - 3px) / 1px 1px no-repeat;
 }
 
 combobox button:disabled arrow {
@@ -3563,7 +4144,7 @@ combobox button:disabled arrow {
 		linear-gradient(@button_icon_shadow_color, @button_icon_shadow_color) calc(50% + 2.5px) calc(50% + 2px) / 3px 1px no-repeat,
 		linear-gradient(@button_icon_shadow_color, @button_icon_shadow_color) calc(50% + 3.5px) calc(50% + 1px) / 3px 1px no-repeat,
 		linear-gradient(@button_icon_shadow_color, @button_icon_shadow_color) calc(50% + 4.5px) 50% / 3px 1px no-repeat,
-		linear-gradient(@button_icon_shadow_color, @button_icon_shadow_color) calc(50% + 5.5px) calc(50% - 1px) / 3px 1px no-repeat,
+		linear-gradient(@button_icon_shadow_color, @button_icon_shadow_color) calc(50% + 5.5px) calc(50% - 1px) / 3px 1px no-repeat;
 }
 
 /**********************************************/
@@ -4177,7 +4758,7 @@ treeview.view {
 }
 
 treeview.view.image:disabled {
-	-gtk-icon-effect: dim;
+	-gtk-icon-filter: opacity(0.5);
 }
 
 treeview.view.progressbar,
@@ -4317,5 +4898,737 @@ calendar {
 calendar:indeterminate {
 	color: @insensitive_fg_color;
 }
+
+/**********************************************/
+/* Libadwaita & Modern GTK 4 Applications */
+/**********************************************/
+
+/* Headerbar embedded inputs: sunken white 2000s Bluecurve fields */
+.background.csd headerbar entry,
+.background.csd headerbar searchentry,
+.background.solid-csd headerbar entry,
+.background.solid-csd headerbar searchentry,
+.background.csd headerbar #NautilusPathBar,
+.background.solid-csd headerbar #NautilusPathBar,
+.background.csd headerbar #NautilusQueryEditor,
+.background.solid-csd headerbar #NautilusQueryEditor {
+	min-height: 22px;
+	margin: 2px 2px;
+	padding: 0 4px;
+	border: 1px solid @headerbar_active_outer_side;
+	border-radius: 0;
+	background-color: @theme_base_color;
+	color: @theme_text_color;
+	box-shadow: inset 1px 1px @box_shadow_dark_color, inset -1px -1px @box_shadow_light_color;
+}
+
+.background.csd headerbar:backdrop entry,
+.background.csd headerbar:backdrop searchentry,
+.background.solid-csd headerbar:backdrop entry,
+.background.solid-csd headerbar:backdrop searchentry,
+.background.csd headerbar:backdrop #NautilusPathBar,
+.background.solid-csd headerbar:backdrop #NautilusPathBar,
+.background.csd headerbar:backdrop #NautilusQueryEditor,
+.background.solid-csd headerbar:backdrop #NautilusQueryEditor {
+	border-color: @border_color;
+}
+
+.background.csd headerbar entry > text,
+.background.csd headerbar entry > image,
+.background.csd headerbar searchentry > text,
+.background.csd headerbar searchentry > image,
+.background.solid-csd headerbar entry > text,
+.background.solid-csd headerbar entry > image,
+.background.solid-csd headerbar searchentry > text,
+.background.solid-csd headerbar searchentry > image,
+.background.csd headerbar #NautilusPathBar > scrolledwindow label,
+.background.csd headerbar #NautilusPathBar > scrolledwindow image,
+.background.csd headerbar #NautilusPathBar > menubutton > button image,
+.background.solid-csd headerbar #NautilusPathBar > scrolledwindow label,
+.background.solid-csd headerbar #NautilusPathBar > scrolledwindow image,
+.background.solid-csd headerbar #NautilusPathBar > menubutton > button image,
+.background.csd headerbar #NautilusQueryEditor > text,
+.background.csd headerbar #NautilusQueryEditor > image,
+.background.csd headerbar #NautilusQueryEditor > menubutton > button image,
+.background.solid-csd headerbar #NautilusQueryEditor > text,
+.background.solid-csd headerbar #NautilusQueryEditor > image,
+.background.solid-csd headerbar #NautilusQueryEditor > menubutton > button image {
+	color: @theme_text_color;
+	text-shadow: none;
+}
+
+/* Protect popovers opened from inside headerbars from inheriting white headerbar text/button overrides */
+.background.csd headerbar popover label,
+.background.csd headerbar popover image,
+.background.csd headerbar popover arrow,
+.background.solid-csd headerbar popover label,
+.background.solid-csd headerbar popover image,
+.background.solid-csd headerbar popover arrow {
+	color: @theme_fg_color;
+	text-shadow: none;
+}
+
+.background.csd headerbar popover.menu modelbutton accelerator,
+.background.solid-csd headerbar popover.menu modelbutton accelerator {
+	color: @insensitive_fg_color;
+	text-shadow: none;
+}
+
+.background.csd headerbar popover.menu modelbutton:hover,
+.background.csd headerbar popover.menu modelbutton:selected,
+.background.csd headerbar popover.menu modelbutton:active,
+.background.solid-csd headerbar popover.menu modelbutton:hover,
+.background.solid-csd headerbar popover.menu modelbutton:selected,
+.background.solid-csd headerbar popover.menu modelbutton:active,
+.background.csd headerbar popover.menu modelbutton:hover *,
+.background.csd headerbar popover.menu modelbutton:selected *,
+.background.csd headerbar popover.menu modelbutton:active *,
+.background.solid-csd headerbar popover.menu modelbutton:hover *,
+.background.solid-csd headerbar popover.menu modelbutton:selected *,
+.background.solid-csd headerbar popover.menu modelbutton:active * {
+	color: @theme_selected_fg_color;
+	text-shadow: none;
+}
+
+.background.csd headerbar popover button:not(.model),
+.background.solid-csd headerbar popover button:not(.model) {
+	background-color: @theme_bg_color;
+	color: @theme_fg_color;
+	padding: 3px 6px;
+	margin: 0;
+	border: 1px solid @darker_border_color;
+	border-radius: 0;
+	box-shadow: inset -1px -1px @box_shadow_dark_color, inset 1px 1px @box_shadow_light_color;
+}
+
+.background.csd headerbar popover button:not(.model):hover,
+.background.solid-csd headerbar popover button:not(.model):hover {
+	background-color: @prelight_color;
+	border: 1px solid @darker_border_color;
+	box-shadow: inset -1px -1px @box_shadow_dark_color, inset 1px 1px @box_shadow_light_color;
+}
+
+.background.csd headerbar popover button:not(.model):active,
+.background.csd headerbar popover button:not(.model):checked,
+.background.solid-csd headerbar popover button:not(.model):active,
+.background.solid-csd headerbar popover button:not(.model):checked {
+	background-color: @darker_color;
+	border: 1px solid @darker_border_color;
+	box-shadow: inset 1px 1px @box_shadow_dark_color, inset -1px -1px @box_shadow_light_color;
+}
+
+.background.csd headerbar popover separator,
+.background.solid-csd headerbar popover separator {
+	border-top: 1px solid @separator_darker_color;
+	border-bottom: 1px solid @box_shadow_light_color;
+	margin: 3px 2px;
+}
+
+.background.csd headerbar entry selection,
+.background.csd headerbar searchentry selection,
+.background.solid-csd headerbar entry selection,
+.background.solid-csd headerbar searchentry selection {
+	background-color: @theme_selected_bg_color;
+	color: @theme_selected_fg_color;
+}
+
+/* Nautilus Pathbar inside headerbar */
+#NautilusPathBar > scrolledwindow {
+	border: none;
+	background: transparent;
+	box-shadow: none;
+}
+
+#NautilusPathBar > scrolledwindow undershoot.left,
+#NautilusPathBar > scrolledwindow undershoot.right {
+	border: none;
+	border-radius: 0;
+	background: none;
+}
+
+.background.csd headerbar #NautilusPathBar > scrolledwindow button,
+.background.solid-csd headerbar #NautilusPathBar > scrolledwindow button,
+.background.csd headerbar #NautilusPathBar > menubutton > button,
+.background.solid-csd headerbar #NautilusPathBar > menubutton > button,
+#NautilusPathButton {
+	min-height: 18px;
+	min-width: 16px;
+	margin: 1px 0;
+	padding: 0 4px;
+	border: 1px solid transparent;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: @theme_text_color;
+}
+
+.background.csd headerbar #NautilusPathBar > scrolledwindow button:hover,
+.background.solid-csd headerbar #NautilusPathBar > scrolledwindow button:hover,
+.background.csd headerbar #NautilusPathBar > menubutton > button:hover,
+.background.solid-csd headerbar #NautilusPathBar > menubutton > button:hover,
+#NautilusPathButton:hover {
+	background-color: @prelight_color;
+	border: 1px solid @border_color;
+	box-shadow: inset -1px -1px @box_shadow_dark_color, inset 1px 1px @box_shadow_light_color;
+}
+
+.background.csd headerbar #NautilusPathBar > scrolledwindow button:active,
+.background.csd headerbar #NautilusPathBar > scrolledwindow button:checked,
+.background.solid-csd headerbar #NautilusPathBar > scrolledwindow button:active,
+.background.solid-csd headerbar #NautilusPathBar > scrolledwindow button:checked,
+.background.csd headerbar #NautilusPathBar > menubutton > button:active,
+.background.csd headerbar #NautilusPathBar > menubutton > button:checked,
+.background.solid-csd headerbar #NautilusPathBar > menubutton > button:active,
+.background.solid-csd headerbar #NautilusPathBar > menubutton > button:checked,
+#NautilusPathButton:active {
+	background-color: @darker_color;
+	border: 1px solid @darker_border_color;
+	box-shadow: inset 1px 1px @box_shadow_dark_color, inset -1px -1px @box_shadow_light_color;
+}
+
+#NautilusPathButton.current-dir,
+#NautilusPathButton.current-dir label {
+	font-weight: bold;
+	color: @theme_text_color;
+}
+
+#NautilusPathButton:not(.current-dir) label {
+	color: @insensitive_fg_color;
+}
+
+#NautilusPathButton:not(.current-dir):hover label {
+	color: @theme_text_color;
+}
+
+#NautilusPathBar > menubutton > button {
+	min-height: 18px;
+	min-width: 18px;
+	margin: 1px 0;
+	padding: 0 2px;
+	border: 1px solid transparent;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+/* Nautilus Query Editor (search entry inside headerbar) */
+#NautilusQueryEditor > * {
+	margin-top: 1px;
+	margin-bottom: 1px;
+}
+
+#NautilusQueryEditor > menubutton > button,
+#NautilusQueryEditorTag > button {
+	min-width: 18px;
+	min-height: 18px;
+	padding: 0 2px;
+	margin: 0;
+	border-radius: 0;
+}
+
+#NautilusQueryEditorTag {
+	background-color: @theme_bg_color;
+	border: 1px solid @border_color;
+	border-radius: 0;
+	padding: 0 3px;
+}
+
+/* Split views & Navigation Sidebars (Nautilus, GNOME Settings, Adwaita Demo) */
+.sidebar-pane,
+.sidebar-pane:backdrop {
+	background-color: @theme_bg_color;
+	color: @theme_fg_color;
+}
+
+.sidebar-pane:dir(ltr) {
+	box-shadow: none;
+	border-right: 1px solid @medium_border_color;
+}
+
+.sidebar-pane:dir(rtl) {
+	box-shadow: none;
+	border-left: 1px solid @medium_border_color;
+}
+
+.content-pane,
+.content-pane:backdrop {
+	background-color: @theme_bg_color;
+	color: @theme_fg_color;
+}
+
+.sidebar-pane scrolledwindow,
+.content-pane > toolbarview scrolledwindow {
+	border: none;
+}
+
+.sidebar-pane scrolledwindow {
+	background-color: @theme_base_color;
+	border-top: 1px solid @border_color;
+	border-bottom: 1px solid @border_color;
+	border-left: 1px solid @border_color;
+	margin: 3px 3px 0 0;
+}
+
+.sidebar-pane .navigation-sidebar,
+list.navigation-sidebar {
+	padding: 2px 0;
+	background-color: @theme_base_color;
+	color: @theme_text_color;
+}
+
+list.navigation-sidebar > row,
+.navigation-sidebar > row {
+	min-height: 24px;
+	padding: 2px 8px;
+	margin: 0;
+	border: 1px solid transparent;
+	border-radius: 0;
+	background: transparent;
+	transition: none;
+}
+
+list.navigation-sidebar > row:hover:not(:selected),
+.navigation-sidebar > row.activatable:hover:not(:selected) {
+	background-color: @prelight_color;
+	border-color: @separator_darker_color;
+}
+
+list.navigation-sidebar > row:selected,
+.navigation-sidebar > row:selected,
+.navigation-sidebar > row.activatable:selected:hover,
+.navigation-sidebar > row.activatable:selected:active {
+	color: @theme_selected_fg_color;
+	border: 1px solid @menuitem_border_color;
+	border-radius: 0;
+	box-shadow: inset -1px -1px @menuitem_dark_color, inset 1px 1px @menuitem_light_color;
+	background: linear-gradient(
+		to bottom,
+		@menuitem_top_color 1px,
+		@menuitem_bottom_color
+	) border-box;
+}
+
+list.navigation-sidebar > row:selected *,
+.navigation-sidebar > row:selected * {
+	background: transparent;
+	color: @theme_selected_fg_color;
+}
+
+list.navigation-sidebar > separator,
+.navigation-sidebar > separator {
+	margin: 3px 4px;
+	border-top: 1px solid @separator_darker_color;
+	border-bottom: 1px solid @box_shadow_light_color;
+	border-left: none;
+	min-height: 0;
+	background: none;
+}
+
+/* Search bar inside sidebar (GNOME Settings Ctrl+F) */
+searchbar > revealer > box {
+	background-color: @theme_bg_color;
+	border-bottom: 1px solid @border_color;
+	box-shadow: inset 0 1px @box_shadow_light_color, inset 0 -1px @box_shadow_dark_color;
+	padding: 3px 4px;
+}
+
+/* Boxed lists, Cards, and Preferences Groups (GNOME Settings & Libadwaita) */
+preferencespage scrolledwindow {
+	border: none;
+}
+
+preferencesgroup > box > box.header {
+	margin-bottom: 4px;
+}
+
+list.boxed-list,
+list.content {
+	padding: 0;
+	background-color: @theme_base_color;
+	border: 1px solid @border_color;
+	border-radius: 0;
+	box-shadow: inset 1px 1px @entry_shadow_color, 1px 1px @box_shadow_light_color;
+}
+
+list.boxed-list > row,
+list.content > row,
+list.boxed-list > row:first-child,
+list.boxed-list > row:last-child,
+list.content > row:first-child,
+list.content > row:last-child,
+list.boxed-list > row.expander row.header,
+list.content > row.expander row.header,
+list.boxed-list > row:first-child.expander row.header,
+list.boxed-list > row:last-child.expander:not(:checked),
+list.boxed-list > row:last-child.expander:not(:checked) row.header,
+list.boxed-list > row:last-child.expander:checked list.nested,
+list.boxed-list > row:last-child.expander:checked list.nested > row:last-child {
+	border-radius: 0;
+	min-height: 34px;
+	padding: 4px 10px;
+	background-color: @theme_base_color;
+	border-bottom: 1px solid @separator_darker_color;
+	transition: none;
+}
+
+list.boxed-list > row:last-child,
+list.content > row:last-child {
+	border-bottom: none;
+}
+
+list.boxed-list > row.activatable:hover:not(:selected),
+list.content > row.activatable:hover:not(:selected),
+list.boxed-list > row.expander row.header.activatable:hover:not(:selected) {
+	background-color: @prelight_color;
+}
+
+list.boxed-list > row.activatable:active:not(:selected),
+list.content > row.activatable:active:not(:selected) {
+	background-color: @darker_color;
+}
+
+list.boxed-list > row:focus:focus-visible,
+list.content > row:focus:focus-visible {
+	outline: 1px dotted @outline_color;
+	outline-offset: -2px;
+}
+
+list.boxed-list > row.expander,
+list.content > row.expander {
+	padding: 0;
+}
+
+row.expander list.nested {
+	padding: 0;
+	background-color: @theme_bg_color;
+}
+
+row.expander list.nested > row {
+	background-color: @theme_bg_color;
+	border-radius: 0;
+	padding: 4px 10px 4px 20px;
+}
+
+.card,
+card {
+	background-color: @theme_base_color;
+	border: 1px solid @border_color;
+	border-radius: 0;
+	box-shadow: inset 1px 1px @entry_shadow_color, 1px 1px @box_shadow_light_color;
+}
+
+.card.activatable:hover,
+card.activatable:hover {
+	background-color: @prelight_color;
+}
+
+/* Fix libadwaita action row buttons, pill buttons, circular buttons, suggested/destructive buttons */
+button.pill {
+	border-radius: 0;
+	padding: 5px 16px;
+	min-height: 24px;
+}
+
+button.circular {
+	border-radius: 0;
+	min-width: 24px;
+	min-height: 24px;
+	padding: 3px;
+}
+
+button.suggested-action {
+	color: @theme_selected_fg_color;
+	border: 1px solid @menuitem_border_color;
+	border-radius: 0;
+	box-shadow: inset -1px -1px @menuitem_dark_color, inset 1px 1px @menuitem_light_color;
+	background: linear-gradient(
+		to bottom,
+		@menuitem_top_color 1px,
+		@menuitem_bottom_color
+	) border-box;
+}
+
+button.suggested-action label,
+button.suggested-action image {
+	color: @theme_selected_fg_color;
+}
+
+button.suggested-action:hover:not(:active) {
+	border: 1px solid @menuitem_border_color;
+	box-shadow: inset -1px -1px @menuitem_dark_color, inset 1px 1px @menuitem_light_color;
+	background: linear-gradient(
+		to bottom,
+		lighter(@menuitem_top_color) 1px,
+		lighter(@menuitem_bottom_color)
+	) border-box;
+}
+
+button.suggested-action:active,
+button.suggested-action:checked {
+	border: 1px solid @menuitem_border_color;
+	box-shadow: inset 1px 1px @menuitem_dark_color, inset -1px -1px @menuitem_light_color;
+	background: @theme_selected_bg_color;
+}
+
+button.destructive-action {
+	color: @theme_selected_fg_color;
+	border: 1px solid shade(@error_color, 0.7);
+	border-radius: 0;
+	box-shadow: inset -1px -1px shade(@error_color, 0.85), inset 1px 1px lighter(@error_color);
+	background: linear-gradient(
+		to bottom,
+		shade(@error_color, 0.95) 1px,
+		lighter(@error_color)
+	) border-box;
+}
+
+button.destructive-action label,
+button.destructive-action image {
+	color: @theme_selected_fg_color;
+}
+
+button.destructive-action:hover:not(:active) {
+	background: lighter(@error_color);
+	border: 1px solid shade(@error_color, 0.7);
+}
+
+/* Split buttons and linked button groups: crisp square joined 3D bevels */
+splitbutton {
+	border-radius: 0;
+	background: transparent;
+	border: none;
+	box-shadow: none;
+}
+
+splitbutton > button,
+splitbutton > menubutton > button,
+.linked > button,
+.linked > menubutton > button,
+.linked > dropdown > button,
+.linked > combobox > button,
+.linked > entry {
+	border-radius: 0;
+}
+
+splitbutton > menubutton > button:dir(ltr) {
+	margin-left: -1px;
+}
+
+splitbutton > menubutton > button:dir(rtl) {
+	margin-right: -1px;
+}
+
+splitbutton > separator {
+	min-width: 0;
+	border: none;
+	background: none;
+}
+
+/* AdwTabBar & AdwTabBox (GNOME Text Editor, Nautilus tabs): classic raised Bluecurve notebook tabs */
+tabbar .box {
+	background-color: @theme_bg_color;
+	color: @theme_fg_color;
+	border-bottom: 1px solid @darker_border_color;
+	box-shadow: inset 0 -1px @box_shadow_light_color;
+	padding: 2px 3px 0 3px;
+}
+
+tabbar scrolledwindow {
+	border: none;
+	background: transparent;
+}
+
+tabbar tabbox {
+	padding: 0;
+	min-height: 24px;
+}
+
+tabbar tabbox > tabboxchild {
+	border-radius: 0;
+	margin: 0;
+}
+
+tabbar tabbox > separator {
+	border: none;
+	background: none;
+	min-width: 1px;
+	margin: 0;
+}
+
+tabbar tab,
+dnd tab {
+	min-height: 22px;
+	padding: 2px 6px;
+	margin: 1px 0 0 -1px;
+	border: 1px solid @darker_border_color;
+	border-bottom: none;
+	border-radius: 0;
+	background-color: @darker_color;
+	color: @theme_fg_color;
+	box-shadow: inset 1px 1px @box_shadow_light_color, inset -1px 0 @box_shadow_dark_color;
+	transition: none;
+}
+
+tabbar tab:hover,
+dnd tab:hover {
+	background-color: @prelight_color;
+}
+
+tabbar tab:selected,
+tabbar tab:selected:hover,
+tabbar tab:selected:active,
+tabbar tabbox.single-tab tab,
+dnd tab:selected {
+	margin-top: 0;
+	background-color: @theme_bg_color;
+	color: @theme_fg_color;
+	font-weight: bold;
+	border: 1px solid @darker_border_color;
+	border-bottom: none;
+	box-shadow: inset 1px 1px @box_shadow_light_color, inset -1px 0 @box_shadow_dark_color;
+}
+
+tabbar tab label,
+tabbar tab:selected label,
+tabbar tab image,
+tabbar tab:selected image {
+	color: @theme_fg_color;
+}
+
+tabbar tab button.image-button,
+dnd tab button.image-button {
+	min-width: 16px;
+	min-height: 16px;
+	padding: 0;
+	margin: 0 0 0 4px;
+	border: 1px solid transparent;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+tabbar tab button.image-button:hover {
+	background-color: @prelight_color;
+	border: 1px solid @darker_border_color;
+	box-shadow: inset -1px -1px @box_shadow_dark_color, inset 1px 1px @box_shadow_light_color;
+}
+
+tabbar tab indicator,
+dnd tab indicator {
+	background: @theme_selected_bg_color;
+	border-radius: 0;
+	min-height: 2px;
+	transform: none;
+}
+
+/* AdwViewSwitcher & AdwViewSwitcherBar */
+viewswitcher {
+	border-spacing: 2px;
+}
+
+viewswitcher button.toggle {
+	border-radius: 0;
+	min-height: 22px;
+	padding: 1px 8px;
+}
+
+viewswitcherbar actionbar > revealer > box {
+	background-color: @theme_bg_color;
+	border-top: 1px solid @border_color;
+	box-shadow: inset 0 1px @box_shadow_light_color;
+	padding: 2px 4px;
+}
+
+/* ActionBar, Banner, Toast, and Dialogs */
+actionbar > revealer > box {
+	background-color: @theme_bg_color;
+	border-top: 1px solid @border_color;
+	box-shadow: inset 0 1px @box_shadow_light_color;
+	padding: 4px 6px;
+}
+
+banner > revealer > widget {
+	background-color: @theme_tooltip_bg_color;
+	color: @theme_tooltip_fg_color;
+	border-bottom: 1px solid @border_color;
+	padding: 4px 8px;
+}
+
+toast {
+	background-color: @theme_bg_color;
+	color: @theme_fg_color;
+	border: 1px solid @darker_border_color;
+	border-radius: 0;
+	box-shadow: inset -1px -1px @box_shadow_dark_color, inset 1px 1px @box_shadow_light_color, 2px 2px 6px alpha(black, 0.35);
+	padding: 4px 8px;
+}
+
+window.messagedialog,
+window.dialog.message.csd,
+dialog-host > dialog.alert sheet,
+window.dialog-window.alert {
+	background-color: @theme_bg_color;
+	color: @theme_fg_color;
+	border: 1px solid @wm_border;
+	border-radius: 0;
+	box-shadow: inset -1px -1px @box_shadow_dark_color, inset 1px 1px @box_shadow_light_color, 0 2px 12px @wm_shadow;
+}
+
+window.messagedialog .response-area > button,
+dialog.alert .response-area > button,
+window.dialog.message.csd .dialog-action-area > button {
+	border-radius: 0;
+	padding: 4px 12px;
+	border: 1px solid @darker_border_color;
+	box-shadow: inset -1px -1px @box_shadow_dark_color, inset 1px 1px @box_shadow_light_color;
+}
+
+/* Nautilus file views & floating status bar */
+.nautilus-grid-view gridview {
+	background-color: @theme_base_color;
+	padding: 10px;
+	border-spacing: 4px;
+}
+
+.nautilus-grid-view gridview > child,
+.nautilus-grid-view #NautilusViewCell,
+flowbox > flowboxchild,
+gridview > child {
+	border-radius: 0;
+}
+
+.nautilus-grid-view gridview > child:selected,
+.nautilus-grid-view gridview > child.activatable:selected:hover,
+gridview > child:selected,
+flowbox > flowboxchild:selected {
+	background-color: @theme_selected_bg_color;
+	color: @theme_selected_fg_color;
+}
+
+.nautilus-grid-view gridview > child:selected label,
+gridview > child:selected label {
+	color: @theme_selected_fg_color;
+}
+
+.nautilus-list-view columnview > listview > row:selected {
+	background-color: @theme_selected_bg_color;
+	color: @theme_selected_fg_color;
+}
+
+.nautilus-list-view columnview > listview > row:selected * {
+	background-color: transparent;
+	color: @theme_selected_fg_color;
+}
+
+.floating-bar {
+	padding: 2px 6px;
+	background-color: @theme_bg_color;
+	color: @theme_fg_color;
+	border-top: 1px solid @border_color;
+	border-left: 1px solid @border_color;
+	border-radius: 0;
+	box-shadow: inset 1px 1px @box_shadow_light_color;
+}
+
 
 
