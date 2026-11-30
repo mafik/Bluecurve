@@ -1,0 +1,117 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to create/update (e.g. v1.0.0; leave empty to only build artifacts)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake \
+            pkg-config \
+            libgtk-3-dev \
+            gtk-update-icon-cache \
+            python3-cairo \
+            python3-numpy \
+            python3-pil \
+            xz-utils
+
+      - name: Build Bluecurve SVG icon theme
+        run: |
+          cmake -B build \
+            -DCOMPILE_GTK2_ENGINE=OFF \
+            -DPYTHON3_EXECUTABLE=/usr/bin/python3
+          cmake --build build --target bluecurve_icons
+
+      - name: Package release archives
+        run: |
+          mkdir -p dist stage/themes stage/icons
+
+          GTK_THEMES=(
+            Bluecurve
+            Bluecurve-BerriesAndCream
+            Bluecurve-Gnome
+            Bluecurve-Grape
+            Bluecurve-Lime
+            Bluecurve-Slate
+            Bluecurve-Strawberry
+            Bluecurve-Tangerine
+          )
+
+          # Dereference symlinks so each theme variant works standalone in ~/.themes/
+          for theme in "${GTK_THEMES[@]}"; do
+            cp -rL "themes/${theme}" "stage/themes/${theme}"
+            cp COPYING "stage/themes/${theme}/COPYING"
+            test -f "stage/themes/${theme}/gtk-4.0/gtk.css"
+            test -f "stage/themes/${theme}/gtk-4.0/gtk-style.css"
+            test -f "stage/themes/${theme}/gtk-4.0/img/csd_stripes.png"
+          done
+
+          if [ "$(find stage/themes -type l | wc -l)" -ne 0 ]; then
+            echo "Error: found unexpected symlinks in staged themes" >&2
+            exit 1
+          fi
+
+          tar -cJf dist/Bluecurve-GTK4.tar.xz -C stage/themes "${GTK_THEMES[@]}"
+
+          # Package built SVG icon theme (preserve internal icon alias symlinks)
+          cp -a build/icons/Bluecurve stage/icons/Bluecurve
+          cp COPYING stage/icons/Bluecurve/COPYING
+          tar -cJf dist/Bluecurve-icons.tar.xz -C stage/icons Bluecurve
+
+          ls -lh dist/
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: bluecurve-gtk4-release
+          path: |
+            dist/Bluecurve-GTK4.tar.xz
+            dist/Bluecurve-icons.tar.xz
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            TAG="${GITHUB_REF_NAME}"
+          elif [ -n "${INPUT_TAG}" ]; then
+            TAG="${INPUT_TAG}"
+          else
+            echo "No release tag specified; skipping GitHub Release publish."
+            exit 0
+          fi
+
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" --clobber \
+              dist/Bluecurve-GTK4.tar.xz \
+              dist/Bluecurve-icons.tar.xz
+          else
+            gh release create "${TAG}" \
+              --target "${GITHUB_SHA}" \
+              --title "Bluecurve-GTK4 ${TAG}" \
+              --generate-notes \
+              dist/Bluecurve-GTK4.tar.xz \
+              dist/Bluecurve-icons.tar.xz
+          fi
