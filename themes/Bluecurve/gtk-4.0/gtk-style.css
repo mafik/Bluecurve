@@ -193,7 +193,7 @@ window.unified {
 	border-width: 0px;
 	border-radius: 7px;
 	margin: 0;
-	padding: 0 4px 4px 4px;
+	padding: 0;
 	box-shadow: 
 		0 2px 15px 5px @wm_shadow,
 		0 0 0 1px @wm_border;
@@ -210,7 +210,7 @@ window.unified:backdrop {
 .background.solid-csd {
 	border-radius: 0;
 	margin: 0;
-	padding: 0 4px 4px 4px;
+	padding: 0;
 	background-color: @theme_bg_color;
 	border: solid 1px @wm_border;
 	box-shadow: none;
@@ -275,29 +275,45 @@ tooltip.background.solid-csd,
 	box-shadow: none;
 }
 
-/* Strip libadwaita top-bar chrome so Bluecurve headerbars own the full top strip */
+/* Strip libadwaita top-bar & collapse-spacing chrome so Bluecurve headerbars sit flush and aligned */
 toolbarview > .top-bar,
 toolbarview > .top-bar.raised,
 toolbarview > .top-bar.raised.border,
 toolbarview > .top-bar:backdrop,
-toolbarview > .top-bar.raised:backdrop {
+toolbarview > .top-bar.raised:backdrop,
+toolbarview > .top-bar .collapse-spacing,
+toolbarview > .bottom-bar .collapse-spacing {
 	background: transparent;
 	box-shadow: none;
 	border: none;
+	padding-top: 0;
+	padding-bottom: 0;
+	margin: 0;
 }
 
 toolbarview > .top-bar:backdrop > windowhandle,
 toolbarview > .top-bar headerbar:backdrop > windowhandle,
 headerbar:backdrop > windowhandle {
 	filter: none;
+	transition: none;
 }
 
 .background.csd headerbar,
 .background.solid-csd headerbar,
+.background.csd headerbar.flat,
+.background.solid-csd headerbar.flat,
+.background.csd headerbar.default-decoration,
+.background.solid-csd headerbar.default-decoration,
+.background.csd > headerbar.titlebar,
+.background.csd > .titlebar headerbar,
+.background.solid-csd > headerbar.titlebar,
+.background.solid-csd > .titlebar headerbar,
 .background.csd toolbarview > .top-bar headerbar,
-.background.solid-csd toolbarview > .top-bar headerbar {
+.background.solid-csd toolbarview > .top-bar headerbar,
+.background.csd toolbarview > .top-bar .collapse-spacing headerbar,
+.background.solid-csd toolbarview > .top-bar .collapse-spacing headerbar {
 	padding: 0;
-	margin: 0px -4px;
+	margin: 0;
 	min-height: 22px;
 
 	color: @headerbar_active_text;
@@ -319,38 +335,62 @@ headerbar:backdrop > windowhandle {
 
 	/* trick to remove the first and last row of the stripes */
 	box-shadow: inset 0px 1px @headerbar_active_1, inset 0px -1px @headerbar_active_1;
+	transition: none;
 }
 
 /* Compact, unified height for libadwaita toolbarview headerbars (Nautilus, GNOME Settings, Text Editor) */
 .background.csd toolbarview > .top-bar headerbar,
-.background.solid-csd toolbarview > .top-bar headerbar {
+.background.solid-csd toolbarview > .top-bar headerbar,
+.background.csd toolbarview > .top-bar .collapse-spacing headerbar,
+.background.solid-csd toolbarview > .top-bar .collapse-spacing headerbar,
+.background.csd toolbarview > .top-bar headerbar.default-decoration,
+.background.solid-csd toolbarview > .top-bar headerbar.default-decoration,
+.background.csd toolbarview > .top-bar .collapse-spacing headerbar.default-decoration,
+.background.solid-csd toolbarview > .top-bar .collapse-spacing headerbar.default-decoration {
 	min-height: 30px;
 }
 
 .background.csd headerbar,
-.background.csd toolbarview > .top-bar headerbar {
+.background.csd toolbarview > .top-bar headerbar,
+.background.csd toolbarview > .top-bar .collapse-spacing headerbar {
 	border-radius: 7px 7px 0px 0px;
 }
 
 /* Keep headerbar inner layout tight and pixel-efficient (override libadwaita 6px/7px padding bloat) */
-.background.csd headerbar > windowhandle > box,
-.background.solid-csd headerbar > windowhandle > box,
-.background.csd toolbarview > .top-bar headerbar > windowhandle > box,
-.background.solid-csd toolbarview > .top-bar headerbar > windowhandle > box {
-	padding: 0px 0px 0px 3px;
+.background.csd headerbar > windowhandle,
+.background.solid-csd headerbar > windowhandle,
+.background.csd toolbarview > .top-bar headerbar > windowhandle,
+.background.solid-csd toolbarview > .top-bar headerbar > windowhandle {
+	padding: 0;
+	margin: 0;
 }
 
-.background.csd headerbar > windowhandle > box:dir(rtl),
-.background.solid-csd headerbar > windowhandle > box:dir(rtl),
-.background.csd toolbarview > .top-bar headerbar > windowhandle > box:dir(rtl),
-.background.solid-csd toolbarview > .top-bar headerbar > windowhandle > box:dir(rtl) {
-	padding: 0px 3px 0px 0px;
+.background.csd headerbar > windowhandle > box,
+.background.solid-csd headerbar > windowhandle > box,
+.background.csd headerbar.flat > windowhandle > box,
+.background.solid-csd headerbar.flat > windowhandle > box,
+.background.csd headerbar.default-decoration > windowhandle > box,
+.background.solid-csd headerbar.default-decoration > windowhandle > box,
+.background.csd > headerbar.titlebar > windowhandle > box,
+.background.csd > .titlebar headerbar > windowhandle > box,
+.background.solid-csd > headerbar.titlebar > windowhandle > box,
+.background.solid-csd > .titlebar headerbar > windowhandle > box,
+.background.csd toolbarview > .top-bar headerbar > windowhandle > box,
+.background.solid-csd toolbarview > .top-bar headerbar > windowhandle > box,
+.background.csd toolbarview > .top-bar .collapse-spacing headerbar > windowhandle > box,
+.background.solid-csd toolbarview > .top-bar .collapse-spacing headerbar > windowhandle > box {
+	padding: 0px 3px;
+	margin: 0;
 }
 
 .background.csd headerbar > windowhandle > box > box.start,
 .background.csd headerbar > windowhandle > box > box.end,
+.background.csd headerbar > windowhandle > box > widget > box.start,
+.background.csd headerbar > windowhandle > box > widget > box.end,
 .background.solid-csd headerbar > windowhandle > box > box.start,
-.background.solid-csd headerbar > windowhandle > box > box.end {
+.background.solid-csd headerbar > windowhandle > box > box.end,
+.background.solid-csd headerbar > windowhandle > box > widget > box.start,
+.background.solid-csd headerbar > windowhandle > box > widget > box.end {
 	border-spacing: 2px;
 	margin: 0;
 }
@@ -360,33 +400,34 @@ headerbar:backdrop > windowhandle {
 .background.solid-csd .sidebar-pane:dir(ltr) headerbar,
 .background.csd .sidebar-pane:dir(ltr) toolbarview > .top-bar headerbar,
 .background.solid-csd .sidebar-pane:dir(ltr) toolbarview > .top-bar headerbar,
+.background.csd .sidebar-pane:dir(ltr) toolbarview > .top-bar .collapse-spacing headerbar,
+.background.solid-csd .sidebar-pane:dir(ltr) toolbarview > .top-bar .collapse-spacing headerbar,
 .background.csd paned:dir(ltr) > headerbar:first-child:not(:last-child),
 .background.csd .titlebar:dir(ltr) headerbar:first-child:not(:last-child) {
-	margin: 0px 0px 0px -4px;
+	margin: 0;
 	border-radius: 7px 0px 0px 0px;
 	border-right: 1px solid @headerbar_active_bottom;
-}
-
-.background.csd .sidebar-pane:dir(ltr) headerbar > windowhandle > box,
-.background.solid-csd .sidebar-pane:dir(ltr) headerbar > windowhandle > box {
-	padding: 0px 3px;
 }
 
 .background.csd .content-pane:dir(ltr) headerbar,
 .background.solid-csd .content-pane:dir(ltr) headerbar,
 .background.csd .content-pane:dir(ltr) toolbarview > .top-bar headerbar,
 .background.solid-csd .content-pane:dir(ltr) toolbarview > .top-bar headerbar,
+.background.csd .content-pane:dir(ltr) toolbarview > .top-bar .collapse-spacing headerbar,
+.background.solid-csd .content-pane:dir(ltr) toolbarview > .top-bar .collapse-spacing headerbar,
 .background.csd paned:dir(ltr) > headerbar:last-child:not(:first-child),
 .background.csd .titlebar:dir(ltr) headerbar:last-child:not(:first-child) {
-	margin: 0px -4px 0px 0px;
+	margin: 0;
 	border-radius: 0px 7px 0px 0px;
 }
 
 .background.csd .sidebar-pane:dir(rtl) headerbar,
 .background.solid-csd .sidebar-pane:dir(rtl) headerbar,
 .background.csd .sidebar-pane:dir(rtl) toolbarview > .top-bar headerbar,
-.background.solid-csd .sidebar-pane:dir(rtl) toolbarview > .top-bar headerbar {
-	margin: 0px -4px 0px 0px;
+.background.solid-csd .sidebar-pane:dir(rtl) toolbarview > .top-bar headerbar,
+.background.csd .sidebar-pane:dir(rtl) toolbarview > .top-bar .collapse-spacing headerbar,
+.background.solid-csd .sidebar-pane:dir(rtl) toolbarview > .top-bar .collapse-spacing headerbar {
+	margin: 0;
 	border-radius: 0px 7px 0px 0px;
 	border-left: 1px solid @headerbar_active_bottom;
 }
@@ -394,8 +435,10 @@ headerbar:backdrop > windowhandle {
 .background.csd .content-pane:dir(rtl) headerbar,
 .background.solid-csd .content-pane:dir(rtl) headerbar,
 .background.csd .content-pane:dir(rtl) toolbarview > .top-bar headerbar,
-.background.solid-csd .content-pane:dir(rtl) toolbarview > .top-bar headerbar {
-	margin: 0px 0px 0px -4px;
+.background.solid-csd .content-pane:dir(rtl) toolbarview > .top-bar headerbar,
+.background.csd .content-pane:dir(rtl) toolbarview > .top-bar .collapse-spacing headerbar,
+.background.solid-csd .content-pane:dir(rtl) toolbarview > .top-bar .collapse-spacing headerbar {
+	margin: 0;
 	border-radius: 7px 0px 0px 0px;
 }
 
@@ -403,7 +446,7 @@ headerbar:backdrop > windowhandle {
 .background.csd navigation-split-view.collapsed .sidebar-pane headerbar,
 .background.csd navigation-split-view.collapsed .content-pane headerbar,
 .background.csd overlay-split-view.collapsed .content-pane headerbar {
-	margin: 0px -4px;
+	margin: 0;
 	border-radius: 7px 7px 0px 0px;
 	border-left: none;
 	border-right: none;
@@ -411,7 +454,18 @@ headerbar:backdrop > windowhandle {
 
 .background.solid-csd headerbar,
 .background.solid-csd .sidebar-pane headerbar,
-.background.solid-csd .content-pane headerbar {
+.background.solid-csd .content-pane headerbar,
+.background.solid-csd .sidebar-pane:dir(ltr) toolbarview > .top-bar .collapse-spacing headerbar,
+.background.solid-csd .content-pane:dir(ltr) toolbarview > .top-bar .collapse-spacing headerbar,
+.background.solid-csd .sidebar-pane:dir(rtl) toolbarview > .top-bar .collapse-spacing headerbar,
+.background.solid-csd .content-pane:dir(rtl) toolbarview > .top-bar .collapse-spacing headerbar,
+.background.csd.tiled headerbar,
+.background.csd.tiled .sidebar-pane headerbar,
+.background.csd.tiled .content-pane headerbar,
+.background.csd.tiled .sidebar-pane:dir(ltr) toolbarview > .top-bar .collapse-spacing headerbar,
+.background.csd.tiled .content-pane:dir(ltr) toolbarview > .top-bar .collapse-spacing headerbar,
+.background.csd.tiled .sidebar-pane:dir(rtl) toolbarview > .top-bar .collapse-spacing headerbar,
+.background.csd.tiled .content-pane:dir(rtl) toolbarview > .top-bar .collapse-spacing headerbar {
 	border-radius: 0px;
 }
 
@@ -428,7 +482,17 @@ popover headerbar {
 .background.solid-csd.maximized .sidebar-pane headerbar,
 .background.solid-csd.maximized .content-pane headerbar,
 .background.csd.maximized toolbarview > .top-bar headerbar,
-.background.solid-csd.maximized toolbarview > .top-bar headerbar {
+.background.solid-csd.maximized toolbarview > .top-bar headerbar,
+.background.csd.maximized toolbarview > .top-bar .collapse-spacing headerbar,
+.background.solid-csd.maximized toolbarview > .top-bar .collapse-spacing headerbar,
+.background.csd.maximized .sidebar-pane:dir(ltr) toolbarview > .top-bar headerbar,
+.background.csd.maximized .content-pane:dir(ltr) toolbarview > .top-bar headerbar,
+.background.csd.maximized .sidebar-pane:dir(ltr) toolbarview > .top-bar .collapse-spacing headerbar,
+.background.csd.maximized .content-pane:dir(ltr) toolbarview > .top-bar .collapse-spacing headerbar,
+.background.csd.maximized .sidebar-pane:dir(rtl) toolbarview > .top-bar headerbar,
+.background.csd.maximized .content-pane:dir(rtl) toolbarview > .top-bar headerbar,
+.background.csd.maximized .sidebar-pane:dir(rtl) toolbarview > .top-bar .collapse-spacing headerbar,
+.background.csd.maximized .content-pane:dir(rtl) toolbarview > .top-bar .collapse-spacing headerbar {
 	/* We remove all margins when the window is maximised */
 	margin: 0px;
 	padding-top: 0px;
@@ -470,26 +534,24 @@ popover headerbar {
 	background-color: alpha(@headerbar_active_top, 0.45);
 }
 
-/* Window controls tray (recessed Bluecurve corner block) */
+/* Window controls tray (recessed Bluecurve bevel capsule with rounded corners and equal 3px inner margins) */
 .background.csd headerbar windowcontrols,
 .background.solid-csd headerbar windowcontrols {
-	margin: 0;
-	padding: 0 4px;
-	border-spacing: 2px;
-	border-bottom: 1px solid @headerbar_active_outer_bottom;
-	border-left: 1px solid @headerbar_active_outer_side;
-	border-radius: 0px 6px 0px 0px;
+	margin: 3px 1px 3px 2px;
+	padding: 2px 2px;
+	border-spacing: 0px;
+	border: 1px solid @headerbar_active_outer_side;
+	border-radius: 4px;
 	background: linear-gradient(to bottom,
-		@headerbar_active_outer_1 80%,
+		@headerbar_active_outer_1 65%,
 		@headerbar_active_outer_2);
+	box-shadow: inset 1px 1px alpha(black, 0.16), inset -1px -1px alpha(@box_shadow_light_color, 0.45), 0 1px alpha(@headerbar_active_top, 0.35);
+	transition: none;
 }
 
 .background.csd headerbar windowcontrols.start:not(.empty),
 .background.solid-csd headerbar windowcontrols.start:not(.empty) {
-	margin: 0 3px 0 -3px;
-	border-left: none;
-	border-right: 1px solid @headerbar_active_outer_side;
-	border-radius: 6px 0px 0px 0px;
+	margin: 3px 2px 3px 1px;
 }
 
 .background.csd headerbar windowcontrols.empty,
@@ -498,12 +560,7 @@ popover headerbar {
 	padding: 0;
 	border: none;
 	background: none;
-	border-radius: 0;
-}
-
-.background.csd.maximized headerbar windowcontrols,
-.background.solid-csd.maximized headerbar windowcontrols,
-.background.solid-csd headerbar windowcontrols {
+	box-shadow: none;
 	border-radius: 0;
 }
 
@@ -573,7 +630,9 @@ popover headerbar {
 .background.csd headerbar:backdrop,
 .background.solid-csd headerbar:backdrop,
 .background.csd toolbarview > .top-bar headerbar:backdrop,
-.background.solid-csd toolbarview > .top-bar headerbar:backdrop {
+.background.solid-csd toolbarview > .top-bar headerbar:backdrop,
+.background.csd toolbarview > .top-bar .collapse-spacing headerbar:backdrop,
+.background.solid-csd toolbarview > .top-bar .collapse-spacing headerbar:backdrop {
 	color: @insensitive_fg_color;
 	border-top: 1px solid @headerbar_backdrop_top;
 	border-bottom: 1px solid @headerbar_backdrop_bottom;
@@ -586,6 +645,7 @@ popover headerbar {
 		@headerbar_backdrop_3);
 
 	box-shadow: none;
+	transition: none;
 }
 
 .background.csd .sidebar-pane:dir(ltr) headerbar:backdrop,
@@ -632,22 +692,28 @@ popover headerbar {
 
 .background.csd headerbar:backdrop windowcontrols,
 .background.solid-csd headerbar:backdrop windowcontrols {
-	padding: 0 4px;
-	border: none;
-	border-left: 1px solid @headerbar_backdrop_bottom;
-	background: none;
+	margin: 3px 1px 3px 2px;
+	padding: 2px 2px;
+	border: 1px solid @headerbar_backdrop_bottom;
+	border-radius: 4px;
+	background: alpha(@theme_bg_color, 0.35);
+	box-shadow: inset 1px 1px alpha(black, 0.08), inset -1px -1px alpha(@box_shadow_light_color, 0.4);
+	transition: none;
 }
 
 .background.csd headerbar:backdrop windowcontrols.start:not(.empty),
 .background.solid-csd headerbar:backdrop windowcontrols.start:not(.empty) {
-	border-left: none;
-	border-right: 1px solid @headerbar_backdrop_bottom;
+	margin: 3px 2px 3px 1px;
 }
 
 .background.csd headerbar:backdrop windowcontrols.empty,
 .background.solid-csd headerbar:backdrop windowcontrols.empty {
+	margin: 0;
 	border: none;
 	padding: 0;
+	background: none;
+	box-shadow: none;
+	border-radius: 0;
 }
 
 /* Tactile 2000s Bluecurve buttons inside headerbars */
@@ -663,6 +729,7 @@ popover headerbar {
 	box-shadow: none;
 	min-width: 22px;
 	min-height: 22px;
+	transition: none;
 }
 
 .background.csd headerbar > .horizontal.right separator + button,
@@ -676,6 +743,7 @@ popover headerbar {
 .background.solid-csd headerbar button > image {
 	-gtk-icon-transform: initial;
 	background: none;
+	transition: none;
 }
 
 .background.csd headerbar button:hover,
@@ -690,6 +758,7 @@ popover headerbar {
 		alpha(@headerbar_active_top, 0.35),
 		alpha(@headerbar_active_3, 0.15));
 	box-shadow: inset 1px 1px alpha(@box_shadow_light_color, 0.45), inset -1px -1px alpha(black, 0.25);
+	transition: none;
 }
 
 .background.csd headerbar button:active,
@@ -712,6 +781,7 @@ popover headerbar {
 	outline: 0;
 	background: alpha(@headerbar_active_bottom, 0.35);
 	box-shadow: inset 1px 1px alpha(black, 0.35), inset -1px -1px alpha(@headerbar_active_top, 0.35);
+	transition: none;
 }
 
 .background.csd headerbar button:focus,
@@ -760,7 +830,7 @@ popover headerbar {
 	box-shadow: inset 1px 1px @box_shadow_dark_color, inset -1px -1px @box_shadow_light_color;
 }
 
-/* Split buttons and linked buttons inside headerbar */
+/* Split buttons and linked button groups inside headerbar */
 .background.csd headerbar splitbutton,
 .background.solid-csd headerbar splitbutton {
 	margin: 2px 1px;
@@ -768,6 +838,7 @@ popover headerbar {
 	border-radius: 0;
 	background: none;
 	box-shadow: none;
+	transition: none;
 }
 
 .background.csd headerbar splitbutton > button,
@@ -779,9 +850,11 @@ popover headerbar {
 	min-width: 20px;
 }
 
-/* Keep window control buttons exact 18x16px Bluecurve sprites centered in the tray */
+/* Lock window control buttons to fixed 20x18px boxes (18x16px centered Bluecurve sprite + 1px safety gutter, zero resize or animation glitches) */
 .background.csd headerbar windowcontrols > button,
+.background.csd headerbar.default-decoration windowcontrols > button,
 .background.solid-csd headerbar windowcontrols > button,
+.background.solid-csd headerbar.default-decoration windowcontrols > button,
 .background.csd headerbar button.minimize,
 .background.csd headerbar button.maximize,
 .background.csd headerbar button.close,
@@ -794,30 +867,71 @@ popover headerbar {
 	outline: 0;
 	border-radius: 0;
 	box-shadow: none;
-	min-width: 18px;
-	min-height: 16px;
+	min-width: 20px;
+	min-height: 18px;
+	transition: none;
 }
 
 .background.csd headerbar windowcontrols > button:hover,
 .background.csd headerbar windowcontrols > button:active,
+.background.csd headerbar windowcontrols > button:active:hover,
 .background.csd headerbar windowcontrols > button:focus,
+.background.csd headerbar windowcontrols > button:focus:hover,
+.background.csd headerbar windowcontrols > button:active:focus,
+.background.csd headerbar windowcontrols > button:active:focus:hover,
+.background.csd headerbar windowcontrols > button:checked,
+.background.csd headerbar windowcontrols > button:checked:hover,
+.background.csd headerbar windowcontrols > button:backdrop,
+.background.csd headerbar windowcontrols > button:backdrop:hover,
+.background.csd headerbar windowcontrols > button:backdrop:active,
+.background.csd headerbar:backdrop windowcontrols > button:hover,
+.background.csd headerbar:backdrop windowcontrols > button:active,
+.background.csd headerbar:backdrop windowcontrols > button:checked,
+.background.csd headerbar windowcontrols > button:disabled,
 .background.solid-csd headerbar windowcontrols > button:hover,
 .background.solid-csd headerbar windowcontrols > button:active,
-.background.solid-csd headerbar windowcontrols > button:focus {
+.background.solid-csd headerbar windowcontrols > button:active:hover,
+.background.solid-csd headerbar windowcontrols > button:focus,
+.background.solid-csd headerbar windowcontrols > button:focus:hover,
+.background.solid-csd headerbar windowcontrols > button:active:focus,
+.background.solid-csd headerbar windowcontrols > button:active:focus:hover,
+.background.solid-csd headerbar windowcontrols > button:checked,
+.background.solid-csd headerbar windowcontrols > button:checked:hover,
+.background.solid-csd headerbar windowcontrols > button:backdrop,
+.background.solid-csd headerbar windowcontrols > button:backdrop:hover,
+.background.solid-csd headerbar windowcontrols > button:backdrop:active,
+.background.solid-csd headerbar:backdrop windowcontrols > button:hover,
+.background.solid-csd headerbar:backdrop windowcontrols > button:active,
+.background.solid-csd headerbar:backdrop windowcontrols > button:checked,
+.background.solid-csd headerbar windowcontrols > button:disabled {
+	margin: 0;
 	padding: 0;
 	border: 0;
 	outline: 0;
+	border-radius: 0;
 	box-shadow: none;
+	min-width: 20px;
+	min-height: 18px;
+	transition: none;
 }
 
 .background.csd headerbar windowcontrols > button > image,
+.background.csd headerbar windowcontrols > button:hover > image,
+.background.csd headerbar windowcontrols > button:active > image,
+.background.csd headerbar windowcontrols > button:focus > image,
+.background.csd headerbar windowcontrols > button:backdrop > image,
 .background.solid-csd headerbar windowcontrols > button > image,
+.background.solid-csd headerbar windowcontrols > button:hover > image,
+.background.solid-csd headerbar windowcontrols > button:active > image,
+.background.solid-csd headerbar windowcontrols > button:focus > image,
+.background.solid-csd headerbar windowcontrols > button:backdrop > image,
 .background.csd headerbar button.minimize > image,
 .background.csd headerbar button.maximize > image,
 .background.csd headerbar button.close > image,
 .background.solid-csd headerbar button.minimize > image,
 .background.solid-csd headerbar button.maximize > image,
 .background.solid-csd headerbar button.close > image {
+	opacity: 0;
 	color: transparent;
 	background: none;
 	border-radius: 0;
@@ -825,488 +939,502 @@ popover headerbar {
 	margin: 0;
 	min-width: 0;
 	min-height: 0;
+	transition: none;
 }
 
 .background.csd headerbar button.minimize,
 .background.solid-csd headerbar button.minimize {
 	background:
-		linear-gradient(@headerbar_active_button, @headerbar_active_button) 5px 8px / 7px 3px no-repeat, /* Icon */
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 2px 0 / 14px 1px no-repeat, /* Border */
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 1px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 16px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 0 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 17px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 1px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 16px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 2px 15px / 14px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 2px 1px / 14px 1px no-repeat, /* Box shadow */
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 1px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 2px 14px / 14px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 16px 2px / 1px 12px no-repeat,
-		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 1px 1px / 16px 14px no-repeat; /* Background */
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) 50% calc(50% + 1.5px) / 8px 3px no-repeat, /* Icon */
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 50% calc(50% - 7.5px) / 14px 1px no-repeat, /* Border */
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% - 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% + 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% - 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% + 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% - 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% + 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 50% calc(50% + 7.5px) / 14px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 50% calc(50% - 6.5px) / 14px 1px no-repeat, /* Box shadow */
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) calc(50% - 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 50% calc(50% + 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) calc(50% + 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 50% 50% / 16px 14px no-repeat; /* Background */
 }
 
 .background.csd headerbar button.maximize,
 .background.solid-csd headerbar button.maximize {
 	background:
-		linear-gradient(@headerbar_active_button, @headerbar_active_button) 5px 4px / 7px 3px no-repeat, /* Icon */
-		linear-gradient(@headerbar_active_button, @headerbar_active_button) 5px 7px / 1px 3px no-repeat,
-		linear-gradient(@headerbar_active_button, @headerbar_active_button) 11px 7px / 1px 3px no-repeat,
-		linear-gradient(@headerbar_active_button, @headerbar_active_button) 5px 10px / 7px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 2px 0 / 14px 1px no-repeat, /* Border */
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 1px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 16px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 0 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 17px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 1px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 16px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 2px 15px / 14px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 2px 1px / 14px 1px no-repeat, /* Box shadow */
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 1px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 2px 14px / 14px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 16px 2px / 1px 12px no-repeat,
-		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 1px 1px / 16px 14px no-repeat; /* Background */
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) 50% calc(50% - 2.5px) / 8px 3px no-repeat, /* Icon */
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) calc(50% - 3.5px) calc(50% + 1px) / 1px 4px no-repeat,
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) calc(50% + 3.5px) calc(50% + 1px) / 1px 4px no-repeat,
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) 50% calc(50% + 3.5px) / 8px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 50% calc(50% - 7.5px) / 14px 1px no-repeat, /* Border */
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% - 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% + 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% - 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% + 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% - 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% + 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 50% calc(50% + 7.5px) / 14px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 50% calc(50% - 6.5px) / 14px 1px no-repeat, /* Box shadow */
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) calc(50% - 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 50% calc(50% + 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) calc(50% + 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 50% 50% / 16px 14px no-repeat; /* Background */
 }
 
 .background.csd.maximized headerbar button.maximize,
 .background.solid-csd.maximized headerbar button.maximize {
 	background:
-		linear-gradient(@headerbar_active_button, @headerbar_active_button) 5px 5px / 6px 3px no-repeat, /* Icon */
-		linear-gradient(@headerbar_active_button, @headerbar_active_button) 5px 8px / 1px 2px no-repeat,
-		linear-gradient(@headerbar_active_button, @headerbar_active_button) 10px 8px / 1px 2px no-repeat,
-		linear-gradient(@headerbar_active_button, @headerbar_active_button) 5px 10px / 6px 1px no-repeat,
-		linear-gradient(alpha(@headerbar_active_button, 0.702), alpha(@headerbar_active_button, 0.702)) 7px 3px / 6px 1px no-repeat,
-		linear-gradient(alpha(@headerbar_active_button, 0.702), alpha(@headerbar_active_button, 0.702)) 12px 4px / 1px 5px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 2px 0 / 14px 1px no-repeat, /* Border */
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 1px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 16px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 0 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 17px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 1px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 16px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 2px 15px / 14px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 2px 1px / 14px 1px no-repeat, /* Box shadow */
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 1px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 2px 14px / 14px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 16px 2px / 1px 12px no-repeat,
-		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 1px 1px / 16px 14px no-repeat; /* Background */
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) calc(50% - 1px) calc(50% - 0.5px) / 6px 3px no-repeat, /* Icon */
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) calc(50% - 3.5px) calc(50% + 2px) / 1px 2px no-repeat,
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) calc(50% + 1.5px) calc(50% + 2px) / 1px 2px no-repeat,
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) calc(50% - 1px) calc(50% + 3.5px) / 6px 1px no-repeat,
+		linear-gradient(alpha(@headerbar_active_button, 0.702), alpha(@headerbar_active_button, 0.702)) calc(50% + 1px) calc(50% - 3.5px) / 6px 1px no-repeat,
+		linear-gradient(alpha(@headerbar_active_button, 0.702), alpha(@headerbar_active_button, 0.702)) calc(50% + 3.5px) calc(50% - 0.5px) / 1px 5px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 50% calc(50% - 7.5px) / 14px 1px no-repeat, /* Border */
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% - 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% + 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% - 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% + 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% - 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% + 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 50% calc(50% + 7.5px) / 14px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 50% calc(50% - 6.5px) / 14px 1px no-repeat, /* Box shadow */
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) calc(50% - 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 50% calc(50% + 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) calc(50% + 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 50% 50% / 16px 14px no-repeat; /* Background */
 }
 
 .background.csd headerbar button.close,
 .background.solid-csd headerbar button.close {
 	background:
-		linear-gradient(@headerbar_active_button, @headerbar_active_button) 6px 4px / 1px 1px no-repeat, /* Icon */
-		linear-gradient(@headerbar_active_button, @headerbar_active_button) 10px 4px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button, @headerbar_active_button) 5px 5px / 3px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button, @headerbar_active_button) 9px 5px / 3px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button, @headerbar_active_button) 6px 6px / 5px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button, @headerbar_active_button) 7px 7px / 3px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button, @headerbar_active_button) 6px 8px / 5px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button, @headerbar_active_button) 5px 9px / 3px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button, @headerbar_active_button) 9px 9px / 3px 1px no-repeat,
-		linear-gradient(@headerbar_active_button, @headerbar_active_button) 6px 10px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button, @headerbar_active_button) 10px 10px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 2px 0 / 14px 1px no-repeat, /* Border */
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 1px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 16px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 0 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 17px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 1px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 16px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 2px 15px / 14px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 2px 1px / 14px 1px no-repeat, /* Box shadow */
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 1px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 2px 14px / 14px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 16px 2px / 1px 12px no-repeat,
-		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 1px 1px / 16px 14px no-repeat; /* Background */
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) calc(50% - 2.5px) calc(50% - 3.5px) / 1px 1px no-repeat, /* Icon */
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) calc(50% + 2.5px) calc(50% - 3.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) calc(50% - 2.5px) calc(50% - 2.5px) / 3px 1px no-repeat,
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) calc(50% + 2.5px) calc(50% - 2.5px) / 3px 1px no-repeat,
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) 50% calc(50% - 1.5px) / 6px 1px no-repeat,
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) 50% calc(50% - 0.5px) / 4px 1px no-repeat,
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) 50% calc(50% + 0.5px) / 4px 1px no-repeat,
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) 50% calc(50% + 1.5px) / 6px 1px no-repeat,
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) calc(50% - 2.5px) calc(50% + 2.5px) / 3px 1px no-repeat,
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) calc(50% + 2.5px) calc(50% + 2.5px) / 3px 1px no-repeat,
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) calc(50% - 2.5px) calc(50% + 3.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button, @headerbar_active_button) calc(50% + 2.5px) calc(50% + 3.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 50% calc(50% - 7.5px) / 14px 1px no-repeat, /* Border */
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% - 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% + 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% - 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% + 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% - 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) calc(50% + 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_border, @headerbar_active_button_border) 50% calc(50% + 7.5px) / 14px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 50% calc(50% - 6.5px) / 14px 1px no-repeat, /* Box shadow */
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) calc(50% - 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 50% calc(50% + 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) calc(50% + 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 50% 50% / 16px 14px no-repeat; /* Background */
 }
 
 .background.csd headerbar button.minimize:hover,
 .background.solid-csd headerbar button.minimize:hover {
 	background:
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 5px 8px / 7px 3px no-repeat, /* Icon */
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 2px 0 / 14px 1px no-repeat, /* Border */
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 1px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 16px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 0 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 17px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 1px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 16px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 2px 15px / 14px 1px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint) 2px 1px / 14px 1px no-repeat, /* Box shadow */
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 2px 1px / 14px 1px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint) 1px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 1px 2px / 1px 12px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint)  2px 14px / 14px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 2px 14px / 14px 1px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint)  16px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 16px 2px / 1px 12px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint) 1px 1px / 16px 14px no-repeat, /* Background */
-		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 1px 1px / 16px 14px no-repeat;
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 50% calc(50% + 1.5px) / 8px 3px no-repeat, /* Icon */
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 50% calc(50% - 7.5px) / 14px 1px no-repeat, /* Border */
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 50% calc(50% + 7.5px) / 14px 1px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) 50% calc(50% - 6.5px) / 14px 1px no-repeat, /* Box shadow */
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 50% calc(50% - 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) calc(50% - 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) calc(50% - 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) 50% calc(50% + 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 50% calc(50% + 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) calc(50% + 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) calc(50% + 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) 50% 50% / 16px 14px no-repeat, /* Background */
+		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 50% 50% / 16px 14px no-repeat;
 }
 
 .background.csd headerbar button.maximize:hover,
 .background.solid-csd headerbar button.maximize:hover {
 	background:
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 5px 4px / 7px 3px no-repeat, /* Icon */
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 5px 7px / 1px 3px no-repeat,
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 11px 7px / 1px 3px no-repeat,
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 5px 10px / 7px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 2px 0 / 14px 1px no-repeat, /* Border */
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 1px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 16px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 0 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 17px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 1px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 16px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 2px 15px / 14px 1px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint) 2px 1px / 14px 1px no-repeat, /* Box shadow */
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 2px 1px / 14px 1px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint) 1px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 1px 2px / 1px 12px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint)  2px 14px / 14px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 2px 14px / 14px 1px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint)  16px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 16px 2px / 1px 12px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint) 1px 1px / 16px 14px no-repeat, /* Background */
-		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 1px 1px / 16px 14px no-repeat;
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 50% calc(50% - 2.5px) / 8px 3px no-repeat, /* Icon */
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% - 3.5px) calc(50% + 1px) / 1px 4px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% + 3.5px) calc(50% + 1px) / 1px 4px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 50% calc(50% + 3.5px) / 8px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 50% calc(50% - 7.5px) / 14px 1px no-repeat, /* Border */
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 50% calc(50% + 7.5px) / 14px 1px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) 50% calc(50% - 6.5px) / 14px 1px no-repeat, /* Box shadow */
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 50% calc(50% - 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) calc(50% - 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) calc(50% - 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) 50% calc(50% + 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 50% calc(50% + 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) calc(50% + 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) calc(50% + 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) 50% 50% / 16px 14px no-repeat, /* Background */
+		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 50% 50% / 16px 14px no-repeat;
 }
 
 .background.csd.maximized headerbar button.maximize:hover,
 .background.solid-csd.maximized headerbar button.maximize:hover {
 	background:
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 5px 5px / 6px 3px no-repeat, /* Icon */
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 5px 8px / 1px 2px no-repeat,
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 10px 8px / 1px 2px no-repeat,
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 5px 10px / 6px 1px no-repeat,
-		linear-gradient(alpha(@headerbar_active_button_hover, 0.702), alpha(@headerbar_active_button_hover, 0.702)) 7px 3px / 6px 1px no-repeat,
-		linear-gradient(alpha(@headerbar_active_button_hover, 0.702), alpha(@headerbar_active_button_hover, 0.702)) 12px 4px / 1px 5px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 2px 0 / 14px 1px no-repeat, /* Border */
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 1px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 16px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 0 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 17px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 1px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 16px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 2px 15px / 14px 1px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint) 2px 1px / 14px 1px no-repeat, /* Box shadow */
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 2px 1px / 14px 1px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint) 1px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 1px 2px / 1px 12px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint)  2px 14px / 14px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 2px 14px / 14px 1px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint)  16px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 16px 2px / 1px 12px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint) 1px 1px / 16px 14px no-repeat, /* Background */
-		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 1px 1px / 16px 14px no-repeat;
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% - 1px) calc(50% - 0.5px) / 6px 3px no-repeat, /* Icon */
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% - 3.5px) calc(50% + 2px) / 1px 2px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% + 1.5px) calc(50% + 2px) / 1px 2px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% - 1px) calc(50% + 3.5px) / 6px 1px no-repeat,
+		linear-gradient(alpha(@headerbar_active_button_hover, 0.702), alpha(@headerbar_active_button_hover, 0.702)) calc(50% + 1px) calc(50% - 3.5px) / 6px 1px no-repeat,
+		linear-gradient(alpha(@headerbar_active_button_hover, 0.702), alpha(@headerbar_active_button_hover, 0.702)) calc(50% + 3.5px) calc(50% - 0.5px) / 1px 5px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 50% calc(50% - 7.5px) / 14px 1px no-repeat, /* Border */
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 50% calc(50% + 7.5px) / 14px 1px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) 50% calc(50% - 6.5px) / 14px 1px no-repeat, /* Box shadow */
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 50% calc(50% - 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) calc(50% - 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) calc(50% - 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) 50% calc(50% + 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 50% calc(50% + 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) calc(50% + 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) calc(50% + 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) 50% 50% / 16px 14px no-repeat, /* Background */
+		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 50% 50% / 16px 14px no-repeat;
 }
 
 .background.csd headerbar button.close:hover,
 .background.solid-csd headerbar button.close:hover {
 	background:
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 6px 4px / 1px 1px no-repeat, /* Icon */
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 10px 4px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 5px 5px / 3px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 9px 5px / 3px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 6px 6px / 5px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 7px 7px / 3px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 6px 8px / 5px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 5px 9px / 3px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 9px 9px / 3px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 6px 10px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 10px 10px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 2px 0 / 14px 1px no-repeat, /* Border */
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 1px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 16px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 0 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 17px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 1px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 16px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 2px 15px / 14px 1px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint) 2px 1px / 14px 1px no-repeat, /* Box shadow */
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 2px 1px / 14px 1px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint) 1px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 1px 2px / 1px 12px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint)  2px 14px / 14px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 2px 14px / 14px 1px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint)  16px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 16px 2px / 1px 12px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint) 1px 1px / 16px 14px no-repeat, /* Background */
-		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 1px 1px / 16px 14px no-repeat;
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% - 2.5px) calc(50% - 3.5px) / 1px 1px no-repeat, /* Icon */
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% + 2.5px) calc(50% - 3.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% - 2.5px) calc(50% - 2.5px) / 3px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% + 2.5px) calc(50% - 2.5px) / 3px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 50% calc(50% - 1.5px) / 6px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 50% calc(50% - 0.5px) / 4px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 50% calc(50% + 0.5px) / 4px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 50% calc(50% + 1.5px) / 6px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% - 2.5px) calc(50% + 2.5px) / 3px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% + 2.5px) calc(50% + 2.5px) / 3px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% - 2.5px) calc(50% + 3.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% + 2.5px) calc(50% + 3.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 50% calc(50% - 7.5px) / 14px 1px no-repeat, /* Border */
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 50% calc(50% + 7.5px) / 14px 1px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) 50% calc(50% - 6.5px) / 14px 1px no-repeat, /* Box shadow */
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 50% calc(50% - 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) calc(50% - 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) calc(50% - 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) 50% calc(50% + 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 50% calc(50% + 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) calc(50% + 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) calc(50% + 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) 50% 50% / 16px 14px no-repeat, /* Background */
+		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 50% 50% / 16px 14px no-repeat;
 }
 
 .background.csd headerbar button.minimize:active,
-.background.solid-csd headerbar button.minimize:active {
+.background.solid-csd headerbar button.minimize:active,
+.background.csd headerbar button.minimize:active:hover,
+.background.solid-csd headerbar button.minimize:active:hover {
 	background:
-		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 5px 8px / 7px 3px no-repeat, /* Icon */
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 2px 0 / 14px 1px no-repeat, /* Border */
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 1px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 16px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 0 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 17px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 1px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 16px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 2px 15px / 14px 1px no-repeat,
-		linear-gradient(@darken_tint, @darken_tint) 2px 1px / 14px 1px no-repeat, /* Box shadow */
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 2px 1px / 14px 1px no-repeat,
-		linear-gradient(@darken_tint, @darken_tint) 1px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 1px 2px / 1px 12px no-repeat,
-		linear-gradient(@darken_tint, @darken_tint) 2px 14px / 14px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 2px 14px / 14px 1px no-repeat,
-		linear-gradient(@darken_tint, @darken_tint) 16px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 16px 2px / 1px 12px no-repeat,
-		linear-gradient(@darken_tint, @darken_tint) 1px 1px / 16px 14px no-repeat, /* Background */
-		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 1px 1px / 16px 14px no-repeat;
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 50% calc(50% + 1.5px) / 8px 3px no-repeat, /* Icon */
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 50% calc(50% - 7.5px) / 14px 1px no-repeat, /* Border */
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% - 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% + 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% - 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% + 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% - 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% + 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 50% calc(50% + 7.5px) / 14px 1px no-repeat,
+		linear-gradient(@darken_tint, @darken_tint) 50% calc(50% - 6.5px) / 14px 1px no-repeat, /* Box shadow */
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 50% calc(50% - 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@darken_tint, @darken_tint) calc(50% - 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) calc(50% - 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@darken_tint, @darken_tint) 50% calc(50% + 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 50% calc(50% + 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@darken_tint, @darken_tint) calc(50% + 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) calc(50% + 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@darken_tint, @darken_tint) 50% 50% / 16px 14px no-repeat, /* Background */
+		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 50% 50% / 16px 14px no-repeat;
 }
 
 .background.csd headerbar button.maximize:active,
-.background.solid-csd headerbar button.maximize:active {
+.background.solid-csd headerbar button.maximize:active,
+.background.csd headerbar button.maximize:active:hover,
+.background.solid-csd headerbar button.maximize:active:hover {
 	background:
-		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 5px 4px / 7px 3px no-repeat, /* Icon */
-		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 5px 7px / 1px 3px no-repeat,
-		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 11px 7px / 1px 3px no-repeat,
-		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 5px 10px / 7px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 2px 0 / 14px 1px no-repeat, /* Border */
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 1px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 16px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 0 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 17px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 1px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 16px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 2px 15px / 14px 1px no-repeat,
-		linear-gradient(@darken_tint, @darken_tint) 2px 1px / 14px 1px no-repeat, /* Box shadow */
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 2px 1px / 14px 1px no-repeat,
-		linear-gradient(@darken_tint, @darken_tint) 1px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 1px 2px / 1px 12px no-repeat,
-		linear-gradient(@darken_tint, @darken_tint) 2px 14px / 14px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 2px 14px / 14px 1px no-repeat,
-		linear-gradient(@darken_tint, @darken_tint) 16px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 16px 2px / 1px 12px no-repeat,
-		linear-gradient(@darken_tint, @darken_tint) 1px 1px / 16px 14px no-repeat, /* Background */
-		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 1px 1px / 16px 14px no-repeat;
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 50% calc(50% - 2.5px) / 8px 3px no-repeat, /* Icon */
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) calc(50% - 3.5px) calc(50% + 1px) / 1px 4px no-repeat,
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) calc(50% + 3.5px) calc(50% + 1px) / 1px 4px no-repeat,
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 50% calc(50% + 3.5px) / 8px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 50% calc(50% - 7.5px) / 14px 1px no-repeat, /* Border */
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% - 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% + 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% - 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% + 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% - 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% + 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 50% calc(50% + 7.5px) / 14px 1px no-repeat,
+		linear-gradient(@darken_tint, @darken_tint) 50% calc(50% - 6.5px) / 14px 1px no-repeat, /* Box shadow */
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 50% calc(50% - 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@darken_tint, @darken_tint) calc(50% - 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) calc(50% - 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@darken_tint, @darken_tint) 50% calc(50% + 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 50% calc(50% + 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@darken_tint, @darken_tint) calc(50% + 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) calc(50% + 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@darken_tint, @darken_tint) 50% 50% / 16px 14px no-repeat, /* Background */
+		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 50% 50% / 16px 14px no-repeat;
 }
 
 .background.csd.maximized headerbar button.maximize:active,
-.background.solid-csd.maximized headerbar button.maximize:active {
+.background.solid-csd.maximized headerbar button.maximize:active,
+.background.csd.maximized headerbar button.maximize:active:hover,
+.background.solid-csd.maximized headerbar button.maximize:active:hover {
 	background:
-		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 5px 5px / 6px 3px no-repeat, /* Icon */
-		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 5px 8px / 1px 2px no-repeat,
-		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 10px 8px / 1px 2px no-repeat,
-		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 5px 10px / 6px 1px no-repeat,
-		linear-gradient(alpha(@headerbar_active_button_active, 0.702), alpha(@headerbar_active_button_active, 0.702)) 7px 3px / 6px 1px no-repeat,
-		linear-gradient(alpha(@headerbar_active_button_active, 0.702), alpha(@headerbar_active_button_active, 0.702)) 12px 4px / 1px 5px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 2px 0 / 14px 1px no-repeat, /* Border */
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 1px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 16px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 0 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 17px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 1px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 16px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 2px 15px / 14px 1px no-repeat,
-		linear-gradient(@darken_tint, @darken_tint) 2px 1px / 14px 1px no-repeat, /* Box shadow */
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 2px 1px / 14px 1px no-repeat,
-		linear-gradient(@darken_tint, @darken_tint) 1px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 1px 2px / 1px 12px no-repeat,
-		linear-gradient(@darken_tint, @darken_tint) 2px 14px / 14px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 2px 14px / 14px 1px no-repeat,
-		linear-gradient(@darken_tint, @darken_tint) 16px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 16px 2px / 1px 12px no-repeat,
-		linear-gradient(@darken_tint, @darken_tint) 1px 1px / 16px 14px no-repeat, /* Background */
-		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 1px 1px / 16px 14px no-repeat;
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) calc(50% - 1px) calc(50% - 0.5px) / 6px 3px no-repeat, /* Icon */
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) calc(50% - 3.5px) calc(50% + 2px) / 1px 2px no-repeat,
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) calc(50% + 1.5px) calc(50% + 2px) / 1px 2px no-repeat,
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) calc(50% - 1px) calc(50% + 3.5px) / 6px 1px no-repeat,
+		linear-gradient(alpha(@headerbar_active_button_active, 0.702), alpha(@headerbar_active_button_active, 0.702)) calc(50% + 1px) calc(50% - 3.5px) / 6px 1px no-repeat,
+		linear-gradient(alpha(@headerbar_active_button_active, 0.702), alpha(@headerbar_active_button_active, 0.702)) calc(50% + 3.5px) calc(50% - 0.5px) / 1px 5px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 50% calc(50% - 7.5px) / 14px 1px no-repeat, /* Border */
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% - 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% + 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% - 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% + 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% - 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% + 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 50% calc(50% + 7.5px) / 14px 1px no-repeat,
+		linear-gradient(@darken_tint, @darken_tint) 50% calc(50% - 6.5px) / 14px 1px no-repeat, /* Box shadow */
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 50% calc(50% - 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@darken_tint, @darken_tint) calc(50% - 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) calc(50% - 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@darken_tint, @darken_tint) 50% calc(50% + 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 50% calc(50% + 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@darken_tint, @darken_tint) calc(50% + 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) calc(50% + 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@darken_tint, @darken_tint) 50% 50% / 16px 14px no-repeat, /* Background */
+		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 50% 50% / 16px 14px no-repeat;
 }
 
 .background.csd headerbar button.close:active,
-.background.solid-csd headerbar button.close:active {
+.background.solid-csd headerbar button.close:active,
+.background.csd headerbar button.close:active:hover,
+.background.solid-csd headerbar button.close:active:hover {
 	background:
-		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 6px 4px / 1px 1px no-repeat, /* Icon */
-		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 10px 4px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 5px 5px / 3px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 9px 5px / 3px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 6px 6px / 5px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 7px 7px / 3px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 6px 8px / 5px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 5px 9px / 3px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 9px 9px / 3px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 6px 10px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 10px 10px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 2px 0 / 14px 1px no-repeat, /* Border */
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 1px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 16px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 0 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 17px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 1px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 16px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 2px 15px / 14px 1px no-repeat,
-		linear-gradient(@darken_tint, @darken_tint) 2px 1px / 14px 1px no-repeat, /* Box shadow */
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 2px 1px / 14px 1px no-repeat,
-		linear-gradient(@darken_tint, @darken_tint) 1px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 1px 2px / 1px 12px no-repeat,
-		linear-gradient(@darken_tint, @darken_tint) 2px 14px / 14px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 2px 14px / 14px 1px no-repeat,
-		linear-gradient(@darken_tint, @darken_tint) 16px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 16px 2px / 1px 12px no-repeat,
-		linear-gradient(@darken_tint, @darken_tint) 1px 1px / 16px 14px no-repeat, /* Background */
-		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 1px 1px / 16px 14px no-repeat;
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) calc(50% - 2.5px) calc(50% - 3.5px) / 1px 1px no-repeat, /* Icon */
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) calc(50% + 2.5px) calc(50% - 3.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) calc(50% - 2.5px) calc(50% - 2.5px) / 3px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) calc(50% + 2.5px) calc(50% - 2.5px) / 3px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 50% calc(50% - 1.5px) / 6px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 50% calc(50% - 0.5px) / 4px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 50% calc(50% + 0.5px) / 4px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) 50% calc(50% + 1.5px) / 6px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) calc(50% - 2.5px) calc(50% + 2.5px) / 3px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) calc(50% + 2.5px) calc(50% + 2.5px) / 3px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) calc(50% - 2.5px) calc(50% + 3.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active, @headerbar_active_button_active) calc(50% + 2.5px) calc(50% + 3.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 50% calc(50% - 7.5px) / 14px 1px no-repeat, /* Border */
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% - 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% + 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% - 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% + 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% - 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) calc(50% + 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_active_border, @headerbar_active_button_active_border) 50% calc(50% + 7.5px) / 14px 1px no-repeat,
+		linear-gradient(@darken_tint, @darken_tint) 50% calc(50% - 6.5px) / 14px 1px no-repeat, /* Box shadow */
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) 50% calc(50% - 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@darken_tint, @darken_tint) calc(50% - 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_light, @headerbar_active_button_shadow_light) calc(50% - 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@darken_tint, @darken_tint) 50% calc(50% + 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) 50% calc(50% + 6.5px) / 14px 1px no-repeat,
+		linear-gradient(@darken_tint, @darken_tint) calc(50% + 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_shadow_dark, @headerbar_active_button_shadow_dark) calc(50% + 7.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@darken_tint, @darken_tint) 50% 50% / 16px 14px no-repeat, /* Background */
+		linear-gradient(135deg, @headerbar_active_button_1, @headerbar_active_button_2) 50% 50% / 16px 14px no-repeat;
 }
 
 .background.csd headerbar:backdrop button.minimize,
 .background.solid-csd headerbar:backdrop button.minimize {
 	background:
-		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 5px 8px / 7px 3px no-repeat, /* Icon */
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 2px 0 / 14px 1px no-repeat, /* Border */
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 1px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 16px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 0 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 17px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 1px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 16px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 2px 15px / 14px 1px no-repeat,
-		linear-gradient(to bottom, @headerbar_backdrop_button_1, @headerbar_backdrop_button_2) 1px 1px / 16px 14px no-repeat; /* Background */
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 50% calc(50% + 1.5px) / 8px 3px no-repeat, /* Icon */
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 50% calc(50% - 7.5px) / 14px 1px no-repeat, /* Border */
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% - 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% + 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% - 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% + 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% - 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% + 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 50% calc(50% + 7.5px) / 14px 1px no-repeat,
+		linear-gradient(to bottom, @headerbar_backdrop_button_1, @headerbar_backdrop_button_2) 50% 50% / 16px 14px no-repeat; /* Background */
 }
 
 .background.csd headerbar:backdrop button.maximize,
 .background.solid-csd headerbar:backdrop button.maximize {
 	background:
-		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 5px 4px / 7px 3px no-repeat, /* Icon */
-		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 5px 7px / 1px 3px no-repeat,
-		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 11px 7px / 1px 3px no-repeat,
-		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 5px 10px / 7px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 2px 0 / 14px 1px no-repeat, /* Border */
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 1px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 16px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 0 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 17px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 1px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 16px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 2px 15px / 14px 1px no-repeat,
-		linear-gradient(to bottom, @headerbar_backdrop_button_1, @headerbar_backdrop_button_2) 1px 1px / 16px 14px no-repeat; /* Background */
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 50% calc(50% - 2.5px) / 8px 3px no-repeat, /* Icon */
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) calc(50% - 3.5px) calc(50% + 1px) / 1px 4px no-repeat,
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) calc(50% + 3.5px) calc(50% + 1px) / 1px 4px no-repeat,
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 50% calc(50% + 3.5px) / 8px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 50% calc(50% - 7.5px) / 14px 1px no-repeat, /* Border */
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% - 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% + 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% - 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% + 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% - 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% + 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 50% calc(50% + 7.5px) / 14px 1px no-repeat,
+		linear-gradient(to bottom, @headerbar_backdrop_button_1, @headerbar_backdrop_button_2) 50% 50% / 16px 14px no-repeat; /* Background */
 }
 
 .background.csd.maximized headerbar:backdrop button.maximize,
 .background.solid-csd.maximized headerbar:backdrop button.maximize {
 	background:
-		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 5px 5px / 6px 3px no-repeat, /* Icon */
-		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 5px 8px / 1px 2px no-repeat,
-		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 10px 8px / 1px 2px no-repeat,
-		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 5px 10px / 6px 1px no-repeat,
-		linear-gradient(alpha(@headerbar_backdrop_button, 0.702), alpha(@headerbar_backdrop_button, 0.702)) 7px 3px / 6px 1px no-repeat,
-		linear-gradient(alpha(@headerbar_backdrop_button, 0.702), alpha(@headerbar_backdrop_button, 0.702)) 12px 4px / 1px 5px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 2px 0 / 14px 1px no-repeat, /* Border */
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 1px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 16px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 0 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 17px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 1px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 16px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 2px 15px / 14px 1px no-repeat,
-		linear-gradient(to bottom, @headerbar_backdrop_button_1, @headerbar_backdrop_button_2) 1px 1px / 16px 14px no-repeat; /* Background */
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) calc(50% - 1px) calc(50% - 0.5px) / 6px 3px no-repeat, /* Icon */
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) calc(50% - 3.5px) calc(50% + 2px) / 1px 2px no-repeat,
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) calc(50% + 1.5px) calc(50% + 2px) / 1px 2px no-repeat,
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) calc(50% - 1px) calc(50% + 3.5px) / 6px 1px no-repeat,
+		linear-gradient(alpha(@headerbar_backdrop_button, 0.702), alpha(@headerbar_backdrop_button, 0.702)) calc(50% + 1px) calc(50% - 3.5px) / 6px 1px no-repeat,
+		linear-gradient(alpha(@headerbar_backdrop_button, 0.702), alpha(@headerbar_backdrop_button, 0.702)) calc(50% + 3.5px) calc(50% - 0.5px) / 1px 5px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 50% calc(50% - 7.5px) / 14px 1px no-repeat, /* Border */
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% - 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% + 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% - 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% + 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% - 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% + 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 50% calc(50% + 7.5px) / 14px 1px no-repeat,
+		linear-gradient(to bottom, @headerbar_backdrop_button_1, @headerbar_backdrop_button_2) 50% 50% / 16px 14px no-repeat; /* Background */
 }
 
 .background.csd headerbar:backdrop button.close,
 .background.solid-csd headerbar:backdrop button.close {
 	background:
-		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 6px 4px / 1px 1px no-repeat, /* Icon */
-		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 10px 4px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 5px 5px / 3px 1px no-repeat, 
-		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 9px 5px / 3px 1px no-repeat, 
-		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 6px 6px / 5px 1px no-repeat, 
-		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 7px 7px / 3px 1px no-repeat, 
-		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 6px 8px / 5px 1px no-repeat, 
-		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 5px 9px / 3px 1px no-repeat, 
-		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 9px 9px / 3px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 6px 10px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 10px 10px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 2px 0 / 14px 1px no-repeat, /* Border */
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 1px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 16px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 0 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 17px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 1px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 16px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 2px 15px / 14px 1px no-repeat,
-		linear-gradient(to bottom, @headerbar_backdrop_button_1, @headerbar_backdrop_button_2) 1px 1px / 16px 14px no-repeat; /* Background */
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) calc(50% - 2.5px) calc(50% - 3.5px) / 1px 1px no-repeat, /* Icon */
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) calc(50% + 2.5px) calc(50% - 3.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) calc(50% - 2.5px) calc(50% - 2.5px) / 3px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) calc(50% + 2.5px) calc(50% - 2.5px) / 3px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 50% calc(50% - 1.5px) / 6px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 50% calc(50% - 0.5px) / 4px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 50% calc(50% + 0.5px) / 4px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) 50% calc(50% + 1.5px) / 6px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) calc(50% - 2.5px) calc(50% + 2.5px) / 3px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) calc(50% + 2.5px) calc(50% + 2.5px) / 3px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) calc(50% - 2.5px) calc(50% + 3.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button, @headerbar_backdrop_button) calc(50% + 2.5px) calc(50% + 3.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 50% calc(50% - 7.5px) / 14px 1px no-repeat, /* Border */
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% - 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% + 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% - 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% + 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% - 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) calc(50% + 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_backdrop_button_border, @headerbar_backdrop_button_border) 50% calc(50% + 7.5px) / 14px 1px no-repeat,
+		linear-gradient(to bottom, @headerbar_backdrop_button_1, @headerbar_backdrop_button_2) 50% 50% / 16px 14px no-repeat; /* Background */
 }
 
 .background.csd headerbar:backdrop button.minimize:hover,
 .background.solid-csd headerbar:backdrop button.minimize:hover {
 	background:
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 5px 8px / 7px 3px no-repeat, /* Icon */
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 2px 0 / 14px 1px no-repeat, /* Border */
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 1px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 16px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 0 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 17px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 1px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 16px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 2px 15px / 14px 1px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint) 1px 1px / 16px 14px no-repeat, /* Background */
-		linear-gradient(to bottom, @headerbar_backdrop_button_1, @headerbar_backdrop_button_2) 1px 1px / 16px 14px no-repeat;
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 50% calc(50% + 1.5px) / 8px 3px no-repeat, /* Icon */
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 50% calc(50% - 7.5px) / 14px 1px no-repeat, /* Border */
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 50% calc(50% + 7.5px) / 14px 1px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) 50% 50% / 16px 14px no-repeat, /* Background */
+		linear-gradient(to bottom, @headerbar_backdrop_button_1, @headerbar_backdrop_button_2) 50% 50% / 16px 14px no-repeat;
 }
 
 .background.csd headerbar:backdrop button.maximize:hover,
 .background.solid-csd headerbar:backdrop button.maximize:hover {
 	background:
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 5px 4px / 7px 3px no-repeat, /* Icon */
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 5px 7px / 1px 3px no-repeat,
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 11px 7px / 1px 3px no-repeat,
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 5px 10px / 7px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 2px 0 / 14px 1px no-repeat, /* Border */
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 1px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 16px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 0 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 17px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 1px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 16px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 2px 15px / 14px 1px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint) 1px 1px / 16px 14px no-repeat, /* Background */
-		linear-gradient(to bottom, @headerbar_backdrop_button_1, @headerbar_backdrop_button_2) 1px 1px / 16px 14px no-repeat;
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 50% calc(50% - 2.5px) / 8px 3px no-repeat, /* Icon */
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% - 3.5px) calc(50% + 1px) / 1px 4px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% + 3.5px) calc(50% + 1px) / 1px 4px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 50% calc(50% + 3.5px) / 8px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 50% calc(50% - 7.5px) / 14px 1px no-repeat, /* Border */
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 50% calc(50% + 7.5px) / 14px 1px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) 50% 50% / 16px 14px no-repeat, /* Background */
+		linear-gradient(to bottom, @headerbar_backdrop_button_1, @headerbar_backdrop_button_2) 50% 50% / 16px 14px no-repeat;
 }
 
 .background.csd.maximized headerbar:backdrop button.maximize:hover,
 .background.solid-csd.maximized headerbar:backdrop button.maximize:hover {
 	background:
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 5px 5px / 6px 3px no-repeat, /* Icon */
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 5px 8px / 1px 2px no-repeat,
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 10px 8px / 1px 2px no-repeat,
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 5px 10px / 6px 1px no-repeat,
-		linear-gradient(alpha(@headerbar_active_button_hover, 0.702), alpha(@headerbar_active_button_hover, 0.702)) 7px 3px / 6px 1px no-repeat,
-		linear-gradient(alpha(@headerbar_active_button_hover, 0.702), alpha(@headerbar_active_button_hover, 0.702)) 12px 4px / 1px 5px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 2px 0 / 14px 1px no-repeat, /* Border */
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 1px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 16px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 0 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 17px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 1px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 16px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 2px 15px / 14px 1px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint) 1px 1px / 16px 14px no-repeat, /* Background */
-		linear-gradient(to bottom, @headerbar_backdrop_button_1, @headerbar_backdrop_button_2) 1px 1px / 16px 14px no-repeat;
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% - 1px) calc(50% - 0.5px) / 6px 3px no-repeat, /* Icon */
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% - 3.5px) calc(50% + 2px) / 1px 2px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% + 1.5px) calc(50% + 2px) / 1px 2px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% - 1px) calc(50% + 3.5px) / 6px 1px no-repeat,
+		linear-gradient(alpha(@headerbar_active_button_hover, 0.702), alpha(@headerbar_active_button_hover, 0.702)) calc(50% + 1px) calc(50% - 3.5px) / 6px 1px no-repeat,
+		linear-gradient(alpha(@headerbar_active_button_hover, 0.702), alpha(@headerbar_active_button_hover, 0.702)) calc(50% + 3.5px) calc(50% - 0.5px) / 1px 5px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 50% calc(50% - 7.5px) / 14px 1px no-repeat, /* Border */
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 50% calc(50% + 7.5px) / 14px 1px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) 50% 50% / 16px 14px no-repeat, /* Background */
+		linear-gradient(to bottom, @headerbar_backdrop_button_1, @headerbar_backdrop_button_2) 50% 50% / 16px 14px no-repeat;
 }
 
 .background.csd headerbar:backdrop button.close:hover,
 .background.solid-csd headerbar:backdrop button.close:hover {
 	background:
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 6px 4px / 1px 1px no-repeat, /* Icon */
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 10px 4px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 5px 5px / 3px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 9px 5px / 3px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 6px 6px / 5px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 7px 7px / 3px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 6px 8px / 5px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 5px 9px / 3px 1px no-repeat, 
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 9px 9px / 3px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 6px 10px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 10px 10px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 2px 0 / 14px 1px no-repeat, /* Border */
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 1px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 16px 1px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 0 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 17px 2px / 1px 12px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 1px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 16px 14px / 1px 1px no-repeat,
-		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 2px 15px / 14px 1px no-repeat,
-		linear-gradient(@prelight_tint, @prelight_tint) 1px 1px / 16px 14px no-repeat, /* Background */
-		linear-gradient(to bottom, @headerbar_backdrop_button_1, @headerbar_backdrop_button_2) 1px 1px / 16px 14px no-repeat;
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% - 2.5px) calc(50% - 3.5px) / 1px 1px no-repeat, /* Icon */
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% + 2.5px) calc(50% - 3.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% - 2.5px) calc(50% - 2.5px) / 3px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% + 2.5px) calc(50% - 2.5px) / 3px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 50% calc(50% - 1.5px) / 6px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 50% calc(50% - 0.5px) / 4px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 50% calc(50% + 0.5px) / 4px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) 50% calc(50% + 1.5px) / 6px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% - 2.5px) calc(50% + 2.5px) / 3px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% + 2.5px) calc(50% + 2.5px) / 3px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% - 2.5px) calc(50% + 3.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover, @headerbar_active_button_hover) calc(50% + 2.5px) calc(50% + 3.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 50% calc(50% - 7.5px) / 14px 1px no-repeat, /* Border */
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 7.5px) calc(50% - 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 8.5px) 50% / 1px 12px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% - 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) calc(50% + 7.5px) calc(50% + 6.5px) / 1px 1px no-repeat,
+		linear-gradient(@headerbar_active_button_hover_border, @headerbar_active_button_hover_border) 50% calc(50% + 7.5px) / 14px 1px no-repeat,
+		linear-gradient(@prelight_tint, @prelight_tint) 50% 50% / 16px 14px no-repeat, /* Background */
+		linear-gradient(to bottom, @headerbar_backdrop_button_1, @headerbar_backdrop_button_2) 50% 50% / 16px 14px no-repeat;
 }
 
 /*******************************************/
@@ -1402,6 +1530,7 @@ button {
 	border: 1px solid @darker_border_color;
 	border-radius: 0;
 	box-shadow: inset -1px -1px @box_shadow_dark_color, inset 1px 1px @box_shadow_light_color;
+	transition: none;
 }
 
 button.default {
@@ -1413,11 +1542,24 @@ button:focus {
 	outline-offset: -4px;
 }
 
-button.flat, .appmenu, .minimize, .maximize, .close {
+button.flat, .appmenu {
 	background-color: transparent;
 	border: 1px solid transparent;
 	border-radius: 0;
 	box-shadow: none;
+}
+
+windowcontrols > button,
+button.minimize,
+button.maximize,
+button.close {
+	background-color: transparent;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	border-radius: 0;
+	box-shadow: none;
+	transition: none;
 }
 
 button:checked, button:active, button:active:focus {
@@ -5163,10 +5305,8 @@ calendar:indeterminate {
 
 .sidebar-pane scrolledwindow {
 	background-color: @theme_base_color;
-	border-top: 1px solid @border_color;
-	border-bottom: 1px solid @border_color;
-	border-left: 1px solid @border_color;
-	margin: 3px 3px 0 0;
+	border: 1px solid @border_color;
+	margin: 3px;
 }
 
 .sidebar-pane .navigation-sidebar,
